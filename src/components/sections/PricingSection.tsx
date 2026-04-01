@@ -1,0 +1,185 @@
+import { motion } from 'framer-motion';
+import { Container } from '../layout/Container';
+import { Button } from '../ui/Button';
+import { SectionTitle } from '../ui/SectionTitle';
+import { useReducedMotion } from '../../hooks/useReducedMotion';
+
+const packages = [
+  {
+    quantity: 1,
+    price: '10 000',
+    pricePerUnit: '10 000',
+    description: 'Попробовать',
+    popular: false,
+  },
+  {
+    quantity: 6,
+    price: '44 900',
+    pricePerUnit: '7 483',
+    description: 'Базовый курс',
+    popular: false,
+  },
+  {
+    quantity: 12,
+    price: '67 900',
+    pricePerUnit: '5 658',
+    description: 'Оптимальный выбор',
+    popular: true,
+  },
+  {
+    quantity: 25,
+    price: '120 000',
+    pricePerUnit: '4 800',
+    description: 'Полный курс',
+    popular: false,
+  },
+];
+
+interface PricingSectionProps {
+  showTitle?: boolean;
+}
+
+export function PricingSection({ showTitle = true }: PricingSectionProps) {
+  const prefersReducedMotion = useReducedMotion();
+
+  const fadeInUp = (delay: number) =>
+    prefersReducedMotion
+      ? {}
+      : {
+          initial: { opacity: 0, y: 20 },
+          whileInView: { opacity: 1, y: 0 },
+          viewport: { once: true, margin: '-80px' },
+          transition: { duration: 0.5, delay, ease: [0.25, 0.1, 0.25, 1] as const },
+        };
+
+  const MotionDiv = prefersReducedMotion ? 'div' : motion.div;
+
+  const getUnitText = (quantity: number) => {
+    if (quantity === 1) return 'штука';
+    if (quantity < 5) return 'штуки';
+    return 'штук';
+  };
+
+  return (
+    <section className="section-spacing section-gradient">
+      <Container>
+        {showTitle && (
+          <SectionTitle
+            badge="Пакеты и цены"
+            title="Выберите подходящий вариант"
+            subtitle="Чем больше пакет — тем выгоднее цена за единицу"
+          />
+        )}
+
+        {/* Mobile: vertical stack */}
+        <div className="space-y-4 lg:hidden">
+          {packages.map((pkg, index) => (
+            <MotionDiv
+              key={index}
+              {...fadeInUp(index * 0.1)}
+            >
+              <div
+                className={`relative rounded-2xl p-5 ${
+                  pkg.popular
+                    ? 'bg-white border-2 border-primary-400 shadow-[0_8px_32px_rgba(107,147,89,0.15)]'
+                    : 'bg-white shadow-sm border border-warm-100'
+                }`}
+              >
+                {pkg.popular && (
+                  <div className="absolute -top-3 left-4">
+                    <span className="inline-block px-3 py-1 bg-primary-500 text-white text-xs font-semibold rounded-full shadow-md">
+                      Популярный
+                    </span>
+                  </div>
+                )}
+
+                <div className="flex items-center justify-between gap-4">
+                  <div>
+                    <p className="text-sm text-warm-500 mb-1">{pkg.description}</p>
+                    <div className="flex items-baseline gap-2">
+                      <span className={`text-3xl font-bold ${pkg.popular ? 'text-primary-600' : 'text-warm-900'}`}>
+                        {pkg.quantity}
+                      </span>
+                      <span className="text-warm-500">{getUnitText(pkg.quantity)}</span>
+                    </div>
+                  </div>
+
+                  <div className="text-right">
+                    <div className={`text-xl font-bold ${pkg.popular ? 'text-primary-600' : 'text-warm-900'}`}>
+                      {pkg.price} ₸
+                    </div>
+                    <p className="text-xs text-warm-400">{pkg.pricePerUnit} ₸/шт</p>
+                  </div>
+
+                  <Button
+                    variant={pkg.popular ? 'primary' : 'outline'}
+                    size="sm"
+                    href="https://wa.me/77001234567"
+                  >
+                    Заказать
+                  </Button>
+                </div>
+              </div>
+            </MotionDiv>
+          ))}
+        </div>
+
+        {/* Desktop: 4 columns */}
+        <div className="hidden lg:grid lg:grid-cols-4 lg:gap-6 lg:items-stretch">
+          {packages.map((pkg, index) => (
+            <MotionDiv
+              key={index}
+              {...fadeInUp(index * 0.1)}
+              className={pkg.popular ? 'lg:-mt-4 lg:-mb-4' : ''}
+            >
+              <div
+                className={`relative h-full rounded-2xl p-8 flex flex-col ${
+                  pkg.popular
+                    ? 'bg-white border-2 border-primary-400 shadow-[0_12px_40px_rgba(107,147,89,0.18)]'
+                    : 'bg-white shadow-sm border border-warm-100 hover:shadow-md hover:border-warm-200 transition-all'
+                }`}
+              >
+                {pkg.popular && (
+                  <div className="absolute -top-4 left-1/2 -translate-x-1/2">
+                    <span className="inline-block px-4 py-1.5 bg-primary-500 text-white text-sm font-semibold rounded-full shadow-lg">
+                      Популярный
+                    </span>
+                  </div>
+                )}
+
+                <div className={`text-center ${pkg.popular ? 'pt-4' : ''}`}>
+                  <p className="text-sm text-warm-500 mb-3">{pkg.description}</p>
+
+                  <div className="mb-1">
+                    <span className={`text-5xl font-bold ${pkg.popular ? 'text-primary-600' : 'text-warm-900'}`}>
+                      {pkg.quantity}
+                    </span>
+                  </div>
+                  <p className="text-warm-500 mb-6">{getUnitText(pkg.quantity)}</p>
+
+                  <div className={`py-4 border-t border-b mb-6 ${pkg.popular ? 'border-primary-100' : 'border-warm-100'}`}>
+                    <div className={`text-2xl font-bold ${pkg.popular ? 'text-primary-600' : 'text-warm-900'}`}>
+                      {pkg.price} ₸
+                    </div>
+                    <p className="text-sm text-warm-400 mt-1">{pkg.pricePerUnit} ₸ за штуку</p>
+                  </div>
+                </div>
+
+                <div className="mt-auto">
+                  <Button
+                    variant={pkg.popular ? 'primary' : 'outline'}
+                    size={pkg.popular ? 'lg' : 'md'}
+                    className="w-full"
+                    href="https://wa.me/77001234567"
+                  >
+                    Заказать
+                  </Button>
+                </div>
+              </div>
+            </MotionDiv>
+          ))}
+        </div>
+      </Container>
+    </section>
+  );
+}

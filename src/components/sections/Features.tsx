@@ -1,0 +1,93 @@
+import { motion } from 'framer-motion';
+import { Container } from '../layout/Container';
+import { SectionTitle } from '../ui/SectionTitle';
+import { useReducedMotion } from '../../hooks/useReducedMotion';
+
+const features = [
+  {
+    icon: (
+      <svg className="w-6 h-6" fill="none" stroke="currentColor" strokeWidth={1.5} viewBox="0 0 24 24">
+        <path strokeLinecap="round" strokeLinejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z" />
+      </svg>
+    ),
+    title: 'Снижение отёчности',
+    description: 'Натуральные компоненты мягко выводят лишнюю жидкость из организма',
+  },
+  {
+    icon: (
+      <svg className="w-6 h-6" fill="none" stroke="currentColor" strokeWidth={1.5} viewBox="0 0 24 24">
+        <path strokeLinecap="round" strokeLinejoin="round" d="M15.182 15.182a4.5 4.5 0 01-6.364 0M21 12a9 9 0 11-18 0 9 9 0 0118 0zM9.75 9.75c0 .414-.168.75-.375.75S9 10.164 9 9.75 9.168 9 9.375 9s.375.336.375.75zm-.375 0h.008v.015h-.008V9.75zm5.625 0c0 .414-.168.75-.375.75s-.375-.336-.375-.75.168-.75.375-.75.375.336.375.75zm-.375 0h.008v.015h-.008V9.75z" />
+      </svg>
+    ),
+    title: 'Улучшение самочувствия',
+    description: 'Ощутите лёгкость и комфорт в теле уже после первых применений',
+  },
+  {
+    icon: (
+      <svg className="w-6 h-6" fill="none" stroke="currentColor" strokeWidth={1.5} viewBox="0 0 24 24">
+        <path strokeLinecap="round" strokeLinejoin="round" d="M2.25 12l8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25" />
+      </svg>
+    ),
+    title: 'Удобно дома',
+    description: 'Простое применение дома без посещения специализированных центров',
+  },
+  {
+    icon: (
+      <svg className="w-6 h-6" fill="none" stroke="currentColor" strokeWidth={1.5} viewBox="0 0 24 24">
+        <path strokeLinecap="round" strokeLinejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
+      </svg>
+    ),
+    title: 'Мягкое воздействие',
+    description: 'Безопасный натуральный состав без агрессивных компонентов',
+  },
+];
+
+export function Features() {
+  const prefersReducedMotion = useReducedMotion();
+
+  const fadeInUp = (delay: number) =>
+    prefersReducedMotion
+      ? {}
+      : {
+          initial: { opacity: 0, y: 20 },
+          whileInView: { opacity: 1, y: 0 },
+          viewport: { once: true, margin: '-80px' },
+          transition: { duration: 0.5, delay, ease: [0.25, 0.1, 0.25, 1] as const },
+        };
+
+  const MotionDiv = prefersReducedMotion ? 'div' : motion.div;
+
+  return (
+    <section className="section-spacing section-gradient-reverse">
+      <Container>
+        <SectionTitle
+          badge="Преимущества"
+          title="Почему выбирают нас"
+          subtitle="Натуральный подход к борьбе с отёчностью"
+        />
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
+          {features.map((feature, index) => (
+            <MotionDiv
+              key={index}
+              {...fadeInUp(index * 0.1)}
+              className="group"
+            >
+              <div className="card-premium p-6 md:p-8 h-full flex flex-col">
+                <div className="w-12 h-12 rounded-xl bg-secondary-50 text-secondary-600 flex items-center justify-center mb-5 group-hover:bg-secondary-100 transition-colors">
+                  {feature.icon}
+                </div>
+                <h3 className="text-lg font-semibold text-warm-900 mb-2">
+                  {feature.title}
+                </h3>
+                <p className="text-warm-500 text-[15px] leading-relaxed">
+                  {feature.description}
+                </p>
+              </div>
+            </MotionDiv>
+          ))}
+        </div>
+      </Container>
+    </section>
+  );
+}
