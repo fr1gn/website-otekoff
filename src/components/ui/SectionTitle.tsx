@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { motion } from 'framer-motion';
-import { useReducedMotion } from '../../hooks/useReducedMotion';
+import { useOptimizedAnimation, useIsMobile } from '../../hooks/useReducedMotion';
 
 interface SectionTitleProps {
   title: string;
@@ -21,22 +21,23 @@ export function SectionTitle({
   className = '',
   light = false,
 }: SectionTitleProps) {
-  const prefersReducedMotion = useReducedMotion();
+  const { shouldAnimate, duration, ease } = useOptimizedAnimation();
+  const isMobile = useIsMobile();
 
   const fadeInUp = (delay: number) =>
-    prefersReducedMotion
+    !shouldAnimate
       ? {}
       : {
-          initial: { opacity: 0, y: 16 },
+          initial: { opacity: 0, y: isMobile ? 8 : 12 },
           whileInView: { opacity: 1, y: 0 },
-          viewport: { once: true, margin: '-50px' },
-          transition: { duration: 0.5, delay, ease: [0.25, 0.1, 0.25, 1] as const },
+          viewport: { once: true, margin: isMobile ? '-30px' : '-40px' },
+          transition: { duration, delay: isMobile ? delay * 0.5 : delay, ease },
         };
 
-  const MotionSpan = prefersReducedMotion ? 'span' : motion.span;
-  const MotionH2 = prefersReducedMotion ? 'h2' : motion.h2;
-  const MotionP = prefersReducedMotion ? 'p' : motion.p;
-  const MotionDiv = prefersReducedMotion ? 'div' : motion.div;
+  const MotionSpan = !shouldAnimate ? 'span' : motion.span;
+  const MotionH2 = !shouldAnimate ? 'h2' : motion.h2;
+  const MotionP = !shouldAnimate ? 'p' : motion.p;
+  const MotionDiv = !shouldAnimate ? 'div' : motion.div;
 
   const titleColor = light ? 'text-white' : 'text-warm-900';
   const subtitleColor = light ? 'text-white/70' : 'text-warm-500';

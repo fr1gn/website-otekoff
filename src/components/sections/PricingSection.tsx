@@ -2,7 +2,7 @@ import { motion } from 'framer-motion';
 import { Container } from '../layout/Container';
 import { Button } from '../ui/Button';
 import { SectionTitle } from '../ui/SectionTitle';
-import { useReducedMotion } from '../../hooks/useReducedMotion';
+import { useOptimizedAnimation, useIsMobile } from '../../hooks/useReducedMotion';
 
 const packages = [
   {
@@ -40,19 +40,20 @@ interface PricingSectionProps {
 }
 
 export function PricingSection({ showTitle = true }: PricingSectionProps) {
-  const prefersReducedMotion = useReducedMotion();
+  const { shouldAnimate, duration, stagger, ease } = useOptimizedAnimation();
+  const isMobile = useIsMobile();
 
   const fadeInUp = (delay: number) =>
-    prefersReducedMotion
+    !shouldAnimate
       ? {}
       : {
-          initial: { opacity: 0, y: 20 },
+          initial: { opacity: 0, y: isMobile ? 10 : 16 },
           whileInView: { opacity: 1, y: 0 },
-          viewport: { once: true, margin: '-80px' },
-          transition: { duration: 0.5, delay, ease: [0.25, 0.1, 0.25, 1] as const },
+          viewport: { once: true, margin: isMobile ? '-40px' : '-60px' },
+          transition: { duration, delay: delay * stagger, ease },
         };
 
-  const MotionDiv = prefersReducedMotion ? 'div' : motion.div;
+  const MotionDiv = !shouldAnimate ? 'div' : motion.div;
 
   const getUnitText = (quantity: number) => {
     if (quantity === 1) return 'штука';
@@ -81,13 +82,13 @@ export function PricingSection({ showTitle = true }: PricingSectionProps) {
               <div
                 className={`relative rounded-2xl p-5 ${
                   pkg.popular
-                    ? 'bg-white border-2 border-primary-400 shadow-[0_8px_32px_rgba(107,147,89,0.15)]'
+                    ? 'bg-white border-2 border-secondary-400 shadow-[0_8px_32px_rgba(12,140,233,0.12)]'
                     : 'bg-white shadow-sm border border-warm-100'
                 }`}
               >
                 {pkg.popular && (
                   <div className="absolute -top-3 left-4">
-                    <span className="inline-block px-3 py-1 bg-primary-500 text-white text-xs font-semibold rounded-full shadow-md">
+                    <span className="inline-block px-3 py-1 bg-secondary-500 text-white text-xs font-semibold rounded-full shadow-md">
                       Популярный
                     </span>
                   </div>
@@ -97,7 +98,7 @@ export function PricingSection({ showTitle = true }: PricingSectionProps) {
                   <div>
                     <p className="text-sm text-warm-500 mb-1">{pkg.description}</p>
                     <div className="flex items-baseline gap-2">
-                      <span className={`text-3xl font-bold ${pkg.popular ? 'text-primary-600' : 'text-warm-900'}`}>
+                      <span className={`text-3xl font-bold ${pkg.popular ? 'text-secondary-600' : 'text-warm-900'}`}>
                         {pkg.quantity}
                       </span>
                       <span className="text-warm-500">{getUnitText(pkg.quantity)}</span>
@@ -105,7 +106,7 @@ export function PricingSection({ showTitle = true }: PricingSectionProps) {
                   </div>
 
                   <div className="text-right">
-                    <div className={`text-xl font-bold ${pkg.popular ? 'text-primary-600' : 'text-warm-900'}`}>
+                    <div className={`text-xl font-bold ${pkg.popular ? 'text-secondary-600' : 'text-warm-900'}`}>
                       {pkg.price} ₸
                     </div>
                     <p className="text-xs text-warm-400">{pkg.pricePerUnit} ₸/шт</p>
@@ -135,13 +136,13 @@ export function PricingSection({ showTitle = true }: PricingSectionProps) {
               <div
                 className={`relative h-full rounded-2xl p-8 flex flex-col ${
                   pkg.popular
-                    ? 'bg-white border-2 border-primary-400 shadow-[0_12px_40px_rgba(107,147,89,0.18)]'
+                    ? 'bg-white border-2 border-secondary-400 shadow-[0_12px_40px_rgba(12,140,233,0.15)]'
                     : 'bg-white shadow-sm border border-warm-100 hover:shadow-md hover:border-warm-200 transition-all'
                 }`}
               >
                 {pkg.popular && (
                   <div className="absolute -top-4 left-1/2 -translate-x-1/2">
-                    <span className="inline-block px-4 py-1.5 bg-primary-500 text-white text-sm font-semibold rounded-full shadow-lg">
+                    <span className="inline-block px-4 py-1.5 bg-secondary-500 text-white text-sm font-semibold rounded-full shadow-lg">
                       Популярный
                     </span>
                   </div>
@@ -151,14 +152,14 @@ export function PricingSection({ showTitle = true }: PricingSectionProps) {
                   <p className="text-sm text-warm-500 mb-3">{pkg.description}</p>
 
                   <div className="mb-1">
-                    <span className={`text-5xl font-bold ${pkg.popular ? 'text-primary-600' : 'text-warm-900'}`}>
+                    <span className={`text-5xl font-bold ${pkg.popular ? 'text-secondary-600' : 'text-warm-900'}`}>
                       {pkg.quantity}
                     </span>
                   </div>
                   <p className="text-warm-500 mb-6">{getUnitText(pkg.quantity)}</p>
 
-                  <div className={`py-4 border-t border-b mb-6 ${pkg.popular ? 'border-primary-100' : 'border-warm-100'}`}>
-                    <div className={`text-2xl font-bold ${pkg.popular ? 'text-primary-600' : 'text-warm-900'}`}>
+                  <div className={`py-4 border-t border-b mb-6 ${pkg.popular ? 'border-secondary-100' : 'border-warm-100'}`}>
+                    <div className={`text-2xl font-bold ${pkg.popular ? 'text-secondary-600' : 'text-warm-900'}`}>
                       {pkg.price} ₸
                     </div>
                     <p className="text-sm text-warm-400 mt-1">{pkg.pricePerUnit} ₸ за штуку</p>

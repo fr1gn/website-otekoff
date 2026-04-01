@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useMemo } from 'react';
 
 export function useReducedMotion(): boolean {
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
@@ -32,4 +32,40 @@ export function useIsMobile(): boolean {
   }, []);
 
   return isMobile;
+}
+
+// Optimized animation settings for different devices
+export function useOptimizedAnimation() {
+  const prefersReducedMotion = useReducedMotion();
+  const isMobile = useIsMobile();
+
+  return useMemo(() => {
+    // No animations if user prefers reduced motion
+    if (prefersReducedMotion) {
+      return {
+        shouldAnimate: false,
+        duration: 0,
+        stagger: 0,
+        ease: [0, 0, 1, 1] as const,
+      };
+    }
+
+    // Faster, simpler animations on mobile
+    if (isMobile) {
+      return {
+        shouldAnimate: true,
+        duration: 0.3,
+        stagger: 0.05,
+        ease: [0.25, 0.1, 0.25, 1] as const,
+      };
+    }
+
+    // Full animations on desktop
+    return {
+      shouldAnimate: true,
+      duration: 0.5,
+      stagger: 0.1,
+      ease: [0.25, 0.1, 0.25, 1] as const,
+    };
+  }, [prefersReducedMotion, isMobile]);
 }

@@ -40,19 +40,19 @@ export function HowItWorks() {
                 </p>
                 <ul className="space-y-2">
                   <li className="flex items-center gap-2">
-                    <svg className="w-5 h-5 text-primary-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <svg className="w-5 h-5 text-secondary-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                     </svg>
                     Отвечаем на все вопросы
                   </li>
                   <li className="flex items-center gap-2">
-                    <svg className="w-5 h-5 text-primary-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <svg className="w-5 h-5 text-secondary-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                     </svg>
                     Рассказываем о составе
                   </li>
                   <li className="flex items-center gap-2">
-                    <svg className="w-5 h-5 text-primary-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <svg className="w-5 h-5 text-secondary-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                     </svg>
                     Без давления и навязывания
@@ -60,9 +60,9 @@ export function HowItWorks() {
                 </ul>
               </div>
             </div>
-            <Card className="bg-gradient-to-br from-primary-50 to-white border border-primary-100">
+            <Card className="bg-gradient-to-br from-secondary-50 to-white border border-secondary-100">
               <div className="text-center py-8">
-                <div className="w-20 h-20 mx-auto mb-4 rounded-full bg-white shadow-[var(--shadow-soft)] flex items-center justify-center text-primary-500">
+                <div className="w-20 h-20 mx-auto mb-4 rounded-full bg-white shadow-[var(--shadow-soft)] flex items-center justify-center text-secondary-500">
                   <svg className="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
                   </svg>
@@ -76,12 +76,12 @@ export function HowItWorks() {
       </section>
 
       {/* Selection Section */}
-      <section className="py-16 md:py-24 bg-gradient-to-b from-white to-primary-50/30">
+      <section className="py-16 md:py-24 bg-gradient-to-b from-white to-secondary-50/30">
         <Container>
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-            <Card className="bg-gradient-to-br from-primary-50 to-white border border-primary-100 order-2 lg:order-1">
+            <Card className="bg-gradient-to-br from-secondary-50 to-white border border-secondary-100 order-2 lg:order-1">
               <div className="text-center py-8">
-                <div className="w-20 h-20 mx-auto mb-4 rounded-full bg-white shadow-[var(--shadow-soft)] flex items-center justify-center text-primary-500">
+                <div className="w-20 h-20 mx-auto mb-4 rounded-full bg-white shadow-[var(--shadow-soft)] flex items-center justify-center text-secondary-500">
                   <svg className="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
                   </svg>
@@ -108,19 +108,19 @@ export function HowItWorks() {
                 </p>
                 <ul className="space-y-2">
                   <li className="flex items-center gap-2">
-                    <svg className="w-5 h-5 text-primary-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <svg className="w-5 h-5 text-secondary-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                     </svg>
                     Учитываем ваши цели
                   </li>
                   <li className="flex items-center gap-2">
-                    <svg className="w-5 h-5 text-primary-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <svg className="w-5 h-5 text-secondary-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                     </svg>
                     Подбираем оптимальный пакет
                   </li>
                   <li className="flex items-center gap-2">
-                    <svg className="w-5 h-5 text-primary-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <svg className="w-5 h-5 text-secondary-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                     </svg>
                     Выбор всегда за вами
@@ -154,19 +154,19 @@ export function HowItWorks() {
                 </p>
                 <ul className="space-y-2">
                   <li className="flex items-center gap-2">
-                    <svg className="w-5 h-5 text-primary-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <svg className="w-5 h-5 text-secondary-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                     </svg>
                     Доставка по всему Казахстану
                   </li>
                   <li className="flex items-center gap-2">
-                    <svg className="w-5 h-5 text-primary-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <svg className="w-5 h-5 text-secondary-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                     </svg>
                     Курьер в Астане
                   </li>
                   <li className="flex items-center gap-2">
-                    <svg className="w-5 h-5 text-primary-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <svg className="w-5 h-5 text-secondary-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                     </svg>
                     Удобные способы оплаты
@@ -174,9 +174,9 @@ export function HowItWorks() {
                 </ul>
               </div>
             </div>
-            <Card className="bg-gradient-to-br from-primary-50 to-white border border-primary-100">
+            <Card className="bg-gradient-to-br from-secondary-50 to-white border border-secondary-100">
               <div className="text-center py-8">
-                <div className="w-20 h-20 mx-auto mb-4 rounded-full bg-white shadow-[var(--shadow-soft)] flex items-center justify-center text-primary-500">
+                <div className="w-20 h-20 mx-auto mb-4 rounded-full bg-white shadow-[var(--shadow-soft)] flex items-center justify-center text-secondary-500">
                   <svg className="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4" />
                   </svg>

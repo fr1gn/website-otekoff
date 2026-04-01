@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Container } from '../layout/Container';
 import { Button } from '../ui/Button';
-import { useReducedMotion } from '../../hooks/useReducedMotion';
+import { useOptimizedAnimation, useIsMobile } from '../../hooks/useReducedMotion';
 
 const benefits = [
   {
@@ -20,19 +20,20 @@ const benefits = [
 ];
 
 export function BecomeModelSection() {
-  const prefersReducedMotion = useReducedMotion();
+  const { shouldAnimate, duration, ease } = useOptimizedAnimation();
+  const isMobile = useIsMobile();
 
   const fadeIn = (delay: number) =>
-    prefersReducedMotion
+    !shouldAnimate
       ? {}
       : {
-          initial: { opacity: 0, y: 24 },
+          initial: { opacity: 0, y: isMobile ? 12 : 20 },
           whileInView: { opacity: 1, y: 0 },
-          viewport: { once: true, margin: '-80px' },
-          transition: { duration: 0.6, delay, ease: [0.25, 0.1, 0.25, 1] as const },
+          viewport: { once: true, margin: isMobile ? '-40px' : '-60px' },
+          transition: { duration, delay: isMobile ? delay * 0.5 : delay, ease },
         };
 
-  const MotionDiv = prefersReducedMotion ? 'div' : motion.div;
+  const MotionDiv = !shouldAnimate ? 'div' : motion.div;
 
   return (
     <section className="section-spacing relative overflow-hidden" style={{ background: 'linear-gradient(180deg, #ffffff 0%, #f0f7ff 50%, #ffffff 100%)' }}>

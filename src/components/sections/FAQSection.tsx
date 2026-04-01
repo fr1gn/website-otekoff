@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Container } from '../layout/Container';
 import { SectionTitle } from '../ui/SectionTitle';
-import { useReducedMotion } from '../../hooks/useReducedMotion';
+import { useOptimizedAnimation, useIsMobile } from '../../hooks/useReducedMotion';
 
 interface FAQItem {
   question: string;
@@ -44,21 +44,22 @@ interface FAQSectionProps {
 
 export function FAQSection({ items = defaultFaqItems, showTitle = true, limit }: FAQSectionProps) {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
-  const prefersReducedMotion = useReducedMotion();
+  const { shouldAnimate, duration, ease } = useOptimizedAnimation();
+  const isMobile = useIsMobile();
 
   const displayItems = limit ? items.slice(0, limit) : items;
 
   const fadeInUp = (delay: number) =>
-    prefersReducedMotion
+    !shouldAnimate
       ? {}
       : {
-          initial: { opacity: 0, y: 16 },
+          initial: { opacity: 0, y: isMobile ? 8 : 12 },
           whileInView: { opacity: 1, y: 0 },
-          viewport: { once: true, margin: '-50px' },
-          transition: { duration: 0.4, delay, ease: [0.25, 0.1, 0.25, 1] as const },
+          viewport: { once: true, margin: isMobile ? '-30px' : '-40px' },
+          transition: { duration, delay: isMobile ? delay * 0.4 : delay, ease },
         };
 
-  const MotionDiv = prefersReducedMotion ? 'div' : motion.div;
+  const MotionDiv = !shouldAnimate ? 'div' : motion.div;
 
   return (
     <section className="section-spacing section-gradient-reverse">
@@ -84,14 +85,14 @@ export function FAQSection({ items = defaultFaqItems, showTitle = true, limit }:
                   onClick={() => setOpenIndex(openIndex === index ? null : index)}
                   aria-expanded={openIndex === index}
                 >
-                  <span className="font-medium text-warm-900 pr-4 text-[15px] md:text-base leading-snug group-hover:text-primary-600 transition-colors">
+                  <span className="font-medium text-warm-900 pr-4 text-[15px] md:text-base leading-snug group-hover:text-secondary-600 transition-colors">
                     {item.question}
                   </span>
                   <div
                     className={`w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 transition-all duration-300 ${
                       openIndex === index
-                        ? 'bg-primary-100 text-primary-600 rotate-45'
-                        : 'bg-warm-100 text-warm-500 group-hover:bg-primary-50 group-hover:text-primary-500'
+                        ? 'bg-secondary-100 text-secondary-600 rotate-45'
+                        : 'bg-warm-100 text-warm-500 group-hover:bg-secondary-50 group-hover:text-secondary-500'
                     }`}
                   >
                     <svg

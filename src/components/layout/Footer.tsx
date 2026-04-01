@@ -44,7 +44,7 @@ export function Footer() {
                 className="w-10 h-10 object-contain"
               />
               <span className="text-xl font-semibold">
-                OtekOFF<span className="text-primary-400">.NET</span>
+                OtekOFF<span className="text-secondary-400">.NET</span>
               </span>
             </Link>
             <p className="text-white/60 text-sm leading-relaxed max-w-sm mb-6">

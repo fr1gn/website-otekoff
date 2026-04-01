@@ -1,7 +1,7 @@
 import { motion } from 'framer-motion';
 import { Container } from '../layout/Container';
 import { SectionTitle } from '../ui/SectionTitle';
-import { useReducedMotion } from '../../hooks/useReducedMotion';
+import { useOptimizedAnimation, useIsMobile } from '../../hooks/useReducedMotion';
 
 const features = [
   {
@@ -43,19 +43,20 @@ const features = [
 ];
 
 export function Features() {
-  const prefersReducedMotion = useReducedMotion();
+  const { shouldAnimate, duration, stagger, ease } = useOptimizedAnimation();
+  const isMobile = useIsMobile();
 
   const fadeInUp = (delay: number) =>
-    prefersReducedMotion
+    !shouldAnimate
       ? {}
       : {
-          initial: { opacity: 0, y: 20 },
+          initial: { opacity: 0, y: isMobile ? 10 : 16 },
           whileInView: { opacity: 1, y: 0 },
-          viewport: { once: true, margin: '-80px' },
-          transition: { duration: 0.5, delay, ease: [0.25, 0.1, 0.25, 1] as const },
+          viewport: { once: true, margin: isMobile ? '-40px' : '-60px' },
+          transition: { duration, delay: delay * stagger, ease },
         };
 
-  const MotionDiv = prefersReducedMotion ? 'div' : motion.div;
+  const MotionDiv = !shouldAnimate ? 'div' : motion.div;
 
   return (
     <section className="section-spacing section-gradient-reverse">

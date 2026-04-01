@@ -2,7 +2,7 @@ import { motion } from 'framer-motion';
 import { Container } from '../layout/Container';
 import { Button } from '../ui/Button';
 import { Badge } from '../ui/Badge';
-import { useReducedMotion } from '../../hooks/useReducedMotion';
+import { useOptimizedAnimation, useIsMobile } from '../../hooks/useReducedMotion';
 
 interface HeroProps {
   title: string;
@@ -21,26 +21,35 @@ export function Hero({
   showButtons = true,
   showProduct = true,
 }: HeroProps) {
-  const prefersReducedMotion = useReducedMotion();
+  const { shouldAnimate, duration, ease } = useOptimizedAnimation();
+  const isMobile = useIsMobile();
 
+  // Simpler animations for mobile (smaller movement), full animations for desktop
   const fadeIn = (delay: number = 0) =>
-    prefersReducedMotion
+    !shouldAnimate
       ? {}
       : {
-          initial: { opacity: 0, y: 24 },
+          initial: { opacity: 0, y: isMobile ? 12 : 20 },
           animate: { opacity: 1, y: 0 },
-          transition: { duration: 0.6, delay, ease: [0.25, 0.1, 0.25, 1] as const },
+          transition: {
+            duration,
+            delay: isMobile ? delay * 0.5 : delay,
+            ease,
+          },
         };
 
-  const productAnimation = prefersReducedMotion
+  const productAnimation = !shouldAnimate
     ? {}
     : {
-        initial: { opacity: 0, scale: 0.95 },
+        initial: { opacity: 0, scale: isMobile ? 0.98 : 0.95 },
         animate: { opacity: 1, scale: 1 },
-        transition: { duration: 0.7, ease: [0.25, 0.1, 0.25, 1] as const },
+        transition: {
+          duration: isMobile ? 0.35 : 0.6,
+          ease,
+        },
       };
 
-  const MotionDiv = prefersReducedMotion ? 'div' : motion.div;
+  const MotionDiv = !shouldAnimate ? 'div' : motion.div;
 
   return (
     <section className="hero-section relative pt-28 pb-12 md:pt-36 md:pb-20 lg:pt-40 lg:pb-28">

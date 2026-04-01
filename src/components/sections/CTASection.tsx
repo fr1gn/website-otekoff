@@ -1,7 +1,7 @@
 import { motion } from 'framer-motion';
 import { Container } from '../layout/Container';
 import { Button } from '../ui/Button';
-import { useReducedMotion } from '../../hooks/useReducedMotion';
+import { useOptimizedAnimation, useIsMobile } from '../../hooks/useReducedMotion';
 
 interface CTASectionProps {
   title: string;
@@ -10,29 +10,30 @@ interface CTASectionProps {
 }
 
 export function CTASection({ title, subtitle, variant = 'default' }: CTASectionProps) {
-  const prefersReducedMotion = useReducedMotion();
+  const { shouldAnimate, duration, ease } = useOptimizedAnimation();
+  const isMobile = useIsMobile();
 
   const sectionStyle = {
     default: 'section-spacing section-white',
-    gradient: 'section-spacing bg-gradient-to-br from-primary-50/60 via-white to-secondary-50/40',
+    gradient: 'section-spacing bg-gradient-to-br from-secondary-50/40 via-white to-secondary-100/30',
     dark: 'section-spacing bg-warm-900 text-white',
   };
 
   const subtitleStyle = variant === 'dark' ? 'text-white/70' : 'text-warm-500';
 
   const fadeIn = (delay: number) =>
-    prefersReducedMotion
+    !shouldAnimate
       ? {}
       : {
-          initial: { opacity: 0, y: 20 },
+          initial: { opacity: 0, y: isMobile ? 10 : 16 },
           whileInView: { opacity: 1, y: 0 },
-          viewport: { once: true, margin: '-80px' },
-          transition: { duration: 0.5, delay, ease: [0.25, 0.1, 0.25, 1] as const },
+          viewport: { once: true, margin: isMobile ? '-40px' : '-60px' },
+          transition: { duration, delay: isMobile ? delay * 0.5 : delay, ease },
         };
 
-  const MotionDiv = prefersReducedMotion ? 'div' : motion.div;
-  const MotionH2 = prefersReducedMotion ? 'h2' : motion.h2;
-  const MotionP = prefersReducedMotion ? 'p' : motion.p;
+  const MotionDiv = !shouldAnimate ? 'div' : motion.div;
+  const MotionH2 = !shouldAnimate ? 'h2' : motion.h2;
+  const MotionP = !shouldAnimate ? 'p' : motion.p;
 
   return (
     <section className={`${sectionStyle[variant]} relative overflow-hidden`}>

@@ -83,7 +83,7 @@ export function AboutProduct() {
               </div>
             </div>
             <div className="relative">
-              <div className="aspect-square bg-gradient-to-br from-primary-100 to-primary-50 rounded-3xl flex items-center justify-center">
+              <div className="aspect-square bg-gradient-to-br from-secondary-100 to-secondary-50 rounded-3xl flex items-center justify-center">
                 <div className="w-64 h-64 bg-white rounded-2xl shadow-[var(--shadow-card)] p-5 flex items-center justify-center">
                   <img
                     src="/product.png"
@@ -98,7 +98,7 @@ export function AboutProduct() {
       </section>
 
       {/* Product Features */}
-      <section className="py-16 md:py-24 bg-gradient-to-b from-white to-primary-50/30">
+      <section className="py-16 md:py-24 bg-gradient-to-b from-white to-secondary-50/30">
         <Container>
           <SectionTitle
             badge="Преимущества"
@@ -109,7 +109,7 @@ export function AboutProduct() {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             {productFeatures.map((feature, index) => (
               <Card key={index} hoverable className="text-center">
-                <div className="w-16 h-16 mx-auto mb-4 rounded-2xl bg-primary-100 flex items-center justify-center text-primary-600">
+                <div className="w-16 h-16 mx-auto mb-4 rounded-2xl bg-secondary-100 flex items-center justify-center text-secondary-600">
                   {feature.icon}
                 </div>
                 <h3 className="text-lg font-semibold text-slate-900 mb-2">
@@ -129,10 +129,10 @@ export function AboutProduct() {
         <Container>
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div className="order-2 lg:order-1">
-              <div className="aspect-video bg-gradient-to-br from-primary-50 to-white rounded-3xl flex items-center justify-center border border-primary-100">
+              <div className="aspect-video bg-gradient-to-br from-secondary-50 to-white rounded-3xl flex items-center justify-center border border-secondary-100">
                 <div className="text-center">
-                  <div className="w-20 h-20 mx-auto mb-4 rounded-full bg-primary-100 flex items-center justify-center">
-                    <svg className="w-10 h-10 text-primary-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <div className="w-20 h-20 mx-auto mb-4 rounded-full bg-secondary-100 flex items-center justify-center">
+                    <svg className="w-10 h-10 text-secondary-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
                     </svg>
                   </div>
