@@ -4,6 +4,7 @@ import { TrustSection } from '../components/sections/TrustSection';
 import { CTASection } from '../components/sections/CTASection';
 import { Card } from '../components/ui/Card';
 import { SectionTitle } from '../components/ui/SectionTitle';
+import { useLanguage } from '../context/LanguageContext';
 
 const productFeatures = [
   {
@@ -12,8 +13,10 @@ const productFeatures = [
         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
       </svg>
     ),
-    title: 'Натуральный состав',
-    description: 'Только проверенные природные ингредиенты без химических добавок',
+    titleRu: '84 микро- и макроэлемента',
+    titleKz: '84 микро- және макроэлемент',
+    descRu: 'Богатый минеральный состав, созданный природой',
+    descKz: 'Табиғат жасаған бай минералды құрам',
   },
   {
     icon: (
@@ -21,8 +24,10 @@ const productFeatures = [
         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
       </svg>
     ),
-    title: 'Безопасность',
-    description: 'Мягкое воздействие без побочных эффектов',
+    titleRu: 'Безопасный и натуральный',
+    titleKz: 'Қауіпсіз және табиғи',
+    descRu: 'Без химических добавок — только соли и травы',
+    descKz: 'Химиялық қоспасыз — тек тұздар мен шөптер',
   },
   {
     icon: (
@@ -30,29 +35,37 @@ const productFeatures = [
         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
       </svg>
     ),
-    title: 'Удобство применения',
-    description: 'Простое использование в домашних условиях',
+    titleRu: 'Два способа применения',
+    titleKz: 'Екі қолдану тәсілі',
+    descRu: 'Удобно и в ванне, и в душе с тазиком',
+    descKz: 'Ваннада да, тазикпен душта да ыңғайлы',
   },
   {
     icon: (
       <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M13 10V3L4 14h7v7l9-11h-7z" />
+        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M2.25 12l8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25" />
       </svg>
     ),
-    title: 'Быстрый результат',
-    description: 'Заметный эффект уже после первых применений',
+    titleRu: 'Домашний SPA-ритуал',
+    titleKz: 'Үйдегі SPA ғұрпы',
+    descRu: 'Процедура прямо у вас дома, без походов в центры',
+    descKz: 'Рәсім үйіңізде, орталықтарға бармай-ақ',
   },
 ];
 
 export function AboutProduct() {
+  const { language, t } = useLanguage();
+
   return (
     <>
       <Hero
-        title="О продукте"
+        title={language === 'kz' ? 'Өнім туралы' : 'О продукте'}
         subtitle="OtekOFF"
-        description="Натуральное средство для борьбы с отёчностью, созданное с заботой о вашем здоровье"
+        description={language === 'kz'
+          ? 'Ванна мен душқа арналған минералды тұз кешені — ісікке, ауырлыққа және шаршауға қарсы үйде күтім'
+          : 'Минеральный солевой комплекс для ванны и душа — домашний уход против отёков, тяжести и усталости'}
         showButtons={false}
-        badge="О нас"
+        badge={language === 'kz' ? 'Өнім туралы' : 'О продукте'}
       />
 
       {/* Product Description */}
@@ -61,25 +74,45 @@ export function AboutProduct() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div>
               <SectionTitle
-                title="Что такое OtekOFF?"
-                subtitle="Современный подход к борьбе с отёчностью"
+                title={language === 'kz' ? 'OtekOFF дегеніміз не?' : 'Что такое OtekOFF?'}
+                subtitle={language === 'kz'
+                  ? 'Ваннаға және душқа арналған табиғи минералды кешен'
+                  : 'Натуральный минеральный комплекс для ванны и душа'}
                 centered={false}
               />
               <div className="space-y-4 text-slate-600">
-                <p>
-                  OtekOFF — это натуральный продукт, созданный для мягкого и эффективного
-                  снижения отёчности тела. Мы используем только проверенные природные
-                  компоненты, которые помогают организму естественным образом выводить
-                  лишнюю жидкость.
-                </p>
-                <p>
-                  Наш продукт разработан специалистами и производится в Казахстане,
-                  в Астане, с соблюдением всех стандартов качества и безопасности.
-                </p>
-                <p>
-                  Удобная форма применения позволяет использовать продукт в домашних
-                  условиях, без необходимости посещения специализированных центров.
-                </p>
+                {language === 'kz' ? (
+                  <>
+                    <p>
+                      OtekOFF — бұл 84 микро- және макроэлементі бар минералды тұз кешені,
+                      арнайы шөптермен толықтырылған. Ванна немесе душ арқылы қолданылады.
+                    </p>
+                    <p>
+                      Жылы минералды орта қан айналымын жақсартуға, зат алмасуды қолдауға
+                      және бұлшықеттерді босатуға көмектеседі. Бұл дәрі-дәрмек емес — бұл
+                      дене күтімі.
+                    </p>
+                    <p>
+                      Тұрақты қолдану нәтижесі 2-3 аптада байқалады. Рәсім бойынша сұрақтар
+                      болса — WhatsApp-та тегін кеңес береміз.
+                    </p>
+                  </>
+                ) : (
+                  <>
+                    <p>
+                      OtekOFF — это минеральный солевой комплекс с 84 микро- и макроэлементами,
+                      дополненный специальным травяным сбором. Применяется через ванну или душ.
+                    </p>
+                    <p>
+                      Тёплая минеральная среда помогает улучшить кровообращение, поддержать
+                      обменные процессы и расслабить мышцы. Это не лекарство — это уход за телом.
+                    </p>
+                    <p>
+                      Результат при регулярном применении ощущается через 2–3 недели. Если есть
+                      вопросы по процедуре — бесплатно проконсультируем в WhatsApp.
+                    </p>
+                  </>
+                )}
               </div>
             </div>
             <div className="relative">
@@ -101,9 +134,11 @@ export function AboutProduct() {
       <section className="py-16 md:py-24 bg-gradient-to-b from-white to-secondary-50/30">
         <Container>
           <SectionTitle
-            badge="Преимущества"
-            title="Почему OtekOFF?"
-            subtitle="Ключевые особенности нашего продукта"
+            badge={language === 'kz' ? 'Артықшылықтар' : 'Преимущества'}
+            title={language === 'kz' ? 'Неге OtekOFF?' : 'Почему OtekOFF?'}
+            subtitle={language === 'kz'
+              ? 'Біздің өнімнің негізгі ерекшеліктері'
+              : 'Ключевые особенности нашего продукта'}
           />
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -113,10 +148,10 @@ export function AboutProduct() {
                   {feature.icon}
                 </div>
                 <h3 className="text-lg font-semibold text-slate-900 mb-2">
-                  {feature.title}
+                  {language === 'kz' ? feature.titleKz : feature.titleRu}
                 </h3>
                 <p className="text-slate-600 text-sm">
-                  {feature.description}
+                  {language === 'kz' ? feature.descKz : feature.descRu}
                 </p>
               </Card>
             ))}
@@ -136,30 +171,48 @@ export function AboutProduct() {
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
                     </svg>
                   </div>
-                  <p className="text-slate-600">Удобное использование дома</p>
+                  <p className="text-slate-600">
+                    {language === 'kz' ? 'Үйде ыңғайлы қолдану' : 'Удобное использование дома'}
+                  </p>
                 </div>
               </div>
             </div>
             <div className="order-1 lg:order-2">
               <SectionTitle
-                title="Удобство использования"
-                subtitle="Простое применение в домашних условиях"
+                title={language === 'kz' ? 'Қолдану ыңғайлылығы' : 'Удобство использования'}
+                subtitle={language === 'kz'
+                  ? 'Ванна немесе душ — өзіңізге ыңғайлысын таңдаңыз'
+                  : 'Ванна или душ — выберите удобный для вас способ'}
                 centered={false}
               />
               <div className="space-y-4 text-slate-600">
-                <p>
-                  Продукт разработан так, чтобы его использование было максимально
-                  простым и комфортным. Вам не нужно посещать специализированные
-                  центры или процедурные кабинеты.
-                </p>
-                <p>
-                  Всё, что нужно, — следовать рекомендациям, которые мы подробно
-                  расскажем во время консультации в WhatsApp.
-                </p>
-                <p>
-                  Наши специалисты помогут подобрать оптимальный вариант использования
-                  именно для вас.
-                </p>
+                {language === 'kz' ? (
+                  <>
+                    <p>
+                      Ваннаңыз болмаса да — рәсімді тазикпен душта жасай аласыз.
+                      Толық нұсқаулықты жиынтықпен бірге аласыз.
+                    </p>
+                    <p>
+                      Рәсім шамамен 1 сағат алады. Одан кейін жылы киініп демалу маңызды.
+                    </p>
+                    <p>
+                      WhatsApp кеңесінде сізге дәл қолдану тәсілін таңдауға көмектесеміз.
+                    </p>
+                  </>
+                ) : (
+                  <>
+                    <p>
+                      Даже если у вас нет ванны — процедуру можно провести в душе с тазиком.
+                      Подробная инструкция идёт в комплекте.
+                    </p>
+                    <p>
+                      Процедура занимает около 1 часа. После неё важно тепло одеться и отдохнуть.
+                    </p>
+                    <p>
+                      На консультации в WhatsApp поможем выбрать подходящий именно вам способ.
+                    </p>
+                  </>
+                )}
               </div>
             </div>
           </div>
@@ -169,8 +222,8 @@ export function AboutProduct() {
       <TrustSection />
 
       <CTASection
-        title="Узнайте больше о продукте"
-        subtitle="Напишите нам в WhatsApp для бесплатной консультации"
+        title={t('cta.title')}
+        subtitle={t('cta.subtitle')}
       />
     </>
   );

@@ -15,7 +15,7 @@ const contactMethods = [
     title: 'WhatsApp',
     description: 'Основной способ связи. Отвечаем в течение 15-30 минут.',
     action: 'Написать',
-    href: 'https://wa.me/77001234567',
+    href: 'https://wa.me/77082686979',
     variant: 'whatsapp' as const,
   },
   {

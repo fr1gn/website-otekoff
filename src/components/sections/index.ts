@@ -6,3 +6,6 @@ export { CTASection } from './CTASection';
 export { FAQSection } from './FAQSection';
 export { HowItWorksSection } from './HowItWorksSection';
 export { BecomeModelSection } from './BecomeModelSection';
+export { BenefitsSection } from './BenefitsSection';
+export { InstructionSection } from './InstructionSection';
+export { ReviewsSection } from './ReviewsSection';

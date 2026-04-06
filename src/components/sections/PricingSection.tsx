@@ -3,34 +3,39 @@ import { Container } from '../layout/Container';
 import { Button } from '../ui/Button';
 import { SectionTitle } from '../ui/SectionTitle';
 import { useOptimizedAnimation, useIsMobile } from '../../hooks/useReducedMotion';
+import { useLanguage } from '../../context/LanguageContext';
 
 const packages = [
   {
     quantity: 1,
     price: '10 000',
     pricePerUnit: '10 000',
-    description: 'Попробовать',
+    descriptionRu: 'Попробовать',
+    descriptionKz: 'Сынап көру',
     popular: false,
   },
   {
     quantity: 6,
     price: '44 900',
     pricePerUnit: '7 483',
-    description: 'Базовый курс',
+    descriptionRu: 'Базовый курс',
+    descriptionKz: 'Базалық курс',
     popular: false,
   },
   {
     quantity: 12,
-    price: '67 900',
-    pricePerUnit: '5 658',
-    description: 'Оптимальный выбор',
+    price: '64 900',
+    pricePerUnit: '5 408',
+    descriptionRu: 'Оптимальный выбор',
+    descriptionKz: 'Оңтайлы таңдау',
     popular: true,
   },
   {
-    quantity: 25,
+    quantity: 24,
     price: '120 000',
-    pricePerUnit: '4 800',
-    description: 'Полный курс',
+    pricePerUnit: '5 000',
+    descriptionRu: 'Полный курс',
+    descriptionKz: 'Толық курс',
     popular: false,
   },
 ];
@@ -42,12 +47,13 @@ interface PricingSectionProps {
 export function PricingSection({ showTitle = true }: PricingSectionProps) {
   const { shouldAnimate, duration, stagger, ease } = useOptimizedAnimation();
   const isMobile = useIsMobile();
+  const { language, t } = useLanguage();
 
   const fadeInUp = (delay: number) =>
     !shouldAnimate
       ? {}
       : {
-          initial: { opacity: 0, y: isMobile ? 10 : 16 },
+          initial: { opacity: 0, y: 16 },
           whileInView: { opacity: 1, y: 0 },
           viewport: { once: true, margin: isMobile ? '-40px' : '-60px' },
           transition: { duration, delay: delay * stagger, ease },
@@ -55,20 +61,26 @@ export function PricingSection({ showTitle = true }: PricingSectionProps) {
 
   const MotionDiv = !shouldAnimate ? 'div' : motion.div;
 
-  const getUnitText = (quantity: number) => {
-    if (quantity === 1) return 'штука';
-    if (quantity < 5) return 'штуки';
-    return 'штук';
+  const getPackText = (quantity: number) => {
+    if (quantity === 1) return t('pricing.pack');
+    if (quantity < 5) return t('pricing.packs2');
+    return t('pricing.packs5');
   };
 
+  const getDescription = (pkg: typeof packages[0]) => {
+    return language === 'kz' ? pkg.descriptionKz : pkg.descriptionRu;
+  };
+
+  const btnLabel = language === 'kz' ? 'Кеңес алу' : 'Получить консультацию';
+
   return (
-    <section className="section-spacing section-gradient">
+    <section id="pricing" className="section-spacing section-gradient">
       <Container>
         {showTitle && (
           <SectionTitle
-            badge="Пакеты и цены"
-            title="Выберите подходящий вариант"
-            subtitle="Чем больше пакет — тем выгоднее цена за единицу"
+            badge={t('pricing.badge')}
+            title={t('pricing.title')}
+            subtitle={t('pricing.subtitle')}
           />
         )}
 
@@ -89,19 +101,19 @@ export function PricingSection({ showTitle = true }: PricingSectionProps) {
                 {pkg.popular && (
                   <div className="absolute -top-3 left-4">
                     <span className="inline-block px-3 py-1 bg-secondary-500 text-white text-xs font-semibold rounded-full shadow-md">
-                      Популярный
+                      {t('pricing.popular')}
                     </span>
                   </div>
                 )}
 
                 <div className="flex items-center justify-between gap-4">
                   <div>
-                    <p className="text-sm text-warm-500 mb-1">{pkg.description}</p>
+                    <p className="text-sm text-warm-500 mb-1">{getDescription(pkg)}</p>
                     <div className="flex items-baseline gap-2">
                       <span className={`text-3xl font-bold ${pkg.popular ? 'text-secondary-600' : 'text-warm-900'}`}>
                         {pkg.quantity}
                       </span>
-                      <span className="text-warm-500">{getUnitText(pkg.quantity)}</span>
+                      <span className="text-warm-500">{getPackText(pkg.quantity)}</span>
                     </div>
                   </div>
 
@@ -109,15 +121,15 @@ export function PricingSection({ showTitle = true }: PricingSectionProps) {
                     <div className={`text-xl font-bold ${pkg.popular ? 'text-secondary-600' : 'text-warm-900'}`}>
                       {pkg.price} ₸
                     </div>
-                    <p className="text-xs text-warm-400">{pkg.pricePerUnit} ₸/шт</p>
+                    <p className="text-xs text-warm-400">{pkg.pricePerUnit} ₸/{language === 'kz' ? 'дана' : 'шт'}</p>
                   </div>
 
                   <Button
                     variant={pkg.popular ? 'primary' : 'outline'}
                     size="sm"
-                    href="https://wa.me/77001234567"
+                    href="https://wa.me/77082686979"
                   >
-                    Заказать
+                    {btnLabel}
                   </Button>
                 </div>
               </div>
@@ -143,26 +155,26 @@ export function PricingSection({ showTitle = true }: PricingSectionProps) {
                 {pkg.popular && (
                   <div className="absolute -top-4 left-1/2 -translate-x-1/2">
                     <span className="inline-block px-4 py-1.5 bg-secondary-500 text-white text-sm font-semibold rounded-full shadow-lg">
-                      Популярный
+                      {t('pricing.popular')}
                     </span>
                   </div>
                 )}
 
                 <div className={`text-center ${pkg.popular ? 'pt-4' : ''}`}>
-                  <p className="text-sm text-warm-500 mb-3">{pkg.description}</p>
+                  <p className="text-sm text-warm-500 mb-3">{getDescription(pkg)}</p>
 
                   <div className="mb-1">
                     <span className={`text-5xl font-bold ${pkg.popular ? 'text-secondary-600' : 'text-warm-900'}`}>
                       {pkg.quantity}
                     </span>
                   </div>
-                  <p className="text-warm-500 mb-6">{getUnitText(pkg.quantity)}</p>
+                  <p className="text-warm-500 mb-6">{getPackText(pkg.quantity)}</p>
 
                   <div className={`py-4 border-t border-b mb-6 ${pkg.popular ? 'border-secondary-100' : 'border-warm-100'}`}>
                     <div className={`text-2xl font-bold ${pkg.popular ? 'text-secondary-600' : 'text-warm-900'}`}>
                       {pkg.price} ₸
                     </div>
-                    <p className="text-sm text-warm-400 mt-1">{pkg.pricePerUnit} ₸ за штуку</p>
+                    <p className="text-sm text-warm-400 mt-1">{pkg.pricePerUnit} ₸ {language === 'kz' ? 'бір данаға' : 'за штуку'}</p>
                   </div>
                 </div>
 
@@ -171,9 +183,9 @@ export function PricingSection({ showTitle = true }: PricingSectionProps) {
                     variant={pkg.popular ? 'primary' : 'outline'}
                     size={pkg.popular ? 'lg' : 'md'}
                     className="w-full"
-                    href="https://wa.me/77001234567"
+                    href="https://wa.me/77082686979"
                   >
-                    Заказать
+                    {btnLabel}
                   </Button>
                 </div>
               </div>

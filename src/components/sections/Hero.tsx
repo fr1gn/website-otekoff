@@ -3,6 +3,7 @@ import { Container } from '../layout/Container';
 import { Button } from '../ui/Button';
 import { Badge } from '../ui/Badge';
 import { useOptimizedAnimation, useIsMobile } from '../../hooks/useReducedMotion';
+import { useLanguage } from '../../context/LanguageContext';
 
 interface HeroProps {
   title: string;
@@ -23,17 +24,18 @@ export function Hero({
 }: HeroProps) {
   const { shouldAnimate, duration, ease } = useOptimizedAnimation();
   const isMobile = useIsMobile();
+  const { t } = useLanguage();
 
   // Simpler animations for mobile (smaller movement), full animations for desktop
   const fadeIn = (delay: number = 0) =>
     !shouldAnimate
       ? {}
       : {
-          initial: { opacity: 0, y: isMobile ? 12 : 20 },
+          initial: { opacity: 0, y: 20 },
           animate: { opacity: 1, y: 0 },
           transition: {
             duration,
-            delay: isMobile ? delay * 0.5 : delay,
+            delay,
             ease,
           },
         };
@@ -41,10 +43,10 @@ export function Hero({
   const productAnimation = !shouldAnimate
     ? {}
     : {
-        initial: { opacity: 0, scale: isMobile ? 0.98 : 0.95 },
+        initial: { opacity: 0, scale: 0.95 },
         animate: { opacity: 1, scale: 1 },
         transition: {
-          duration: isMobile ? 0.35 : 0.6,
+          duration: isMobile ? 0.4 : 0.6,
           ease,
         },
       };
@@ -73,15 +75,14 @@ export function Hero({
                 )}
 
                 <MotionDiv {...fadeIn(0)}>
-                  <h1 className="heading-xl mb-4">
+                  <h1 className="heading-xl mb-3">
                     {title}
-                    {subtitle && (
-                      <>
-                        <br />
-                        <span className="text-secondary-500">{subtitle}</span>
-                      </>
-                    )}
                   </h1>
+                  {subtitle && (
+                    <p className="text-xl md:text-2xl font-semibold text-secondary-500 mb-4 leading-snug">
+                      {subtitle}
+                    </p>
+                  )}
                 </MotionDiv>
 
                 {description && (
@@ -98,7 +99,7 @@ export function Hero({
                       <Button
                         variant="whatsapp"
                         size="lg"
-                        href="https://wa.me/77001234567"
+                        href="https://wa.me/77082686979"
                         className="w-full sm:w-auto"
                         icon={
                           <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
@@ -106,7 +107,7 @@ export function Hero({
                           </svg>
                         }
                       >
-                        Написать в WhatsApp
+                        {t('btn.whatsapp')}
                       </Button>
                       <Button
                         variant="instagram"
@@ -119,7 +120,7 @@ export function Hero({
                           </svg>
                         }
                       >
-                        Instagram
+                        {t('btn.instagram')}
                       </Button>
                     </div>
                   </MotionDiv>
@@ -151,15 +152,14 @@ export function Hero({
               )}
 
               <MotionDiv {...fadeIn(0)}>
-                <h1 className="heading-xl mb-4">
+                <h1 className="heading-xl mb-3">
                   {title}
-                  {subtitle && (
-                    <>
-                      <br />
-                      <span className="text-secondary-500">{subtitle}</span>
-                    </>
-                  )}
                 </h1>
+                {subtitle && (
+                  <p className="text-xl md:text-2xl font-semibold text-secondary-500 mb-4 leading-snug">
+                    {subtitle}
+                  </p>
+                )}
               </MotionDiv>
 
               {description && (
@@ -176,7 +176,7 @@ export function Hero({
                     <Button
                       variant="whatsapp"
                       size="lg"
-                      href="https://wa.me/77001234567"
+                      href="https://wa.me/77082686979"
                       className="w-full sm:w-auto"
                       icon={
                         <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
@@ -184,7 +184,7 @@ export function Hero({
                         </svg>
                       }
                     >
-                      Написать в WhatsApp
+                      {t('btn.whatsapp')}
                     </Button>
                     <Button
                       variant="instagram"
@@ -197,7 +197,7 @@ export function Hero({
                         </svg>
                       }
                     >
-                      Instagram
+                      {t('btn.instagram')}
                     </Button>
                   </div>
                 </MotionDiv>

@@ -2,7 +2,7 @@ export function StickyWhatsApp() {
   return (
     <div className="sticky-whatsapp">
       <a
-        href="https://wa.me/77001234567"
+        href="https://wa.me/77082686979"
         target="_blank"
         rel="noopener noreferrer"
         className="sticky-whatsapp-btn"

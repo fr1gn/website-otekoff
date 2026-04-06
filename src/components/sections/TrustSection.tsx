@@ -42,7 +42,7 @@ export function TrustSection() {
     !shouldAnimate
       ? {}
       : {
-          initial: { opacity: 0, y: isMobile ? 10 : 16 },
+          initial: { opacity: 0, y: 16 },
           whileInView: { opacity: 1, y: 0 },
           viewport: { once: true, margin: isMobile ? '-40px' : '-60px' },
           transition: { duration, delay: delay * stagger, ease },

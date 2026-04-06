@@ -5,3 +5,6 @@ export { HowItWorks } from './HowItWorks';
 export { BecomeModel } from './BecomeModel';
 export { FAQPage } from './FAQPage';
 export { Contact } from './Contact';
+export { Benefits } from './Benefits';
+export { Instructions } from './Instructions';
+export { Reviews } from './Reviews';

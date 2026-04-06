@@ -54,8 +54,8 @@ export function useOptimizedAnimation() {
     if (isMobile) {
       return {
         shouldAnimate: true,
-        duration: 0.3,
-        stagger: 0.05,
+        duration: 0.35,
+        stagger: 0.06,
         ease: [0.25, 0.1, 0.25, 1] as const,
       };
     }

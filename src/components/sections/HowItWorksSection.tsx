@@ -2,22 +2,29 @@ import { motion } from 'framer-motion';
 import { Container } from '../layout/Container';
 import { SectionTitle } from '../ui/SectionTitle';
 import { useOptimizedAnimation, useIsMobile } from '../../hooks/useReducedMotion';
+import { useLanguage } from '../../context/LanguageContext';
 
 const steps = [
   {
     number: '01',
-    title: 'Напишите в WhatsApp',
-    description: 'Отправьте сообщение и расскажите о своих потребностях',
+    titleRu: 'Напишите в WhatsApp',
+    titleKz: 'WhatsApp-қа жазыңыз',
+    descRu: 'Отправьте сообщение и расскажите о своих потребностях',
+    descKz: 'Хабарлама жіберіп, қажеттіліктеріңіз туралы айтыңыз',
   },
   {
     number: '02',
-    title: 'Получите консультацию',
-    description: 'Ответим на все вопросы и расскажем о продукте подробнее',
+    titleRu: 'Получите консультацию',
+    titleKz: 'Кеңес алыңыз',
+    descRu: 'Ответим на все вопросы и подберём подходящий пакет',
+    descKz: 'Барлық сұрақтарыңызға жауап беріп, қолайлы пакетті таңдаймыз',
   },
   {
     number: '03',
-    title: 'Оформите заказ',
-    description: 'Рекомендуем оптимальный пакет и оформляем заказ',
+    titleRu: 'Начните домашний уход',
+    titleKz: 'Үйде күтімді бастаңыз',
+    descRu: 'Получите набор и начните SPA-ритуал у себя дома',
+    descKz: 'Жиынтықты алыңыз және үйіңізде SPA ғұрпын бастаңыз',
   },
 ];
 
@@ -28,15 +35,16 @@ interface HowItWorksSectionProps {
 export function HowItWorksSection({ showTitle = true }: HowItWorksSectionProps) {
   const { shouldAnimate, duration, ease } = useOptimizedAnimation();
   const isMobile = useIsMobile();
+  const { language, t } = useLanguage();
 
   const fadeInUp = (delay: number) =>
     !shouldAnimate
       ? {}
       : {
-          initial: { opacity: 0, y: isMobile ? 10 : 16 },
+          initial: { opacity: 0, y: 16 },
           whileInView: { opacity: 1, y: 0 },
           viewport: { once: true, margin: isMobile ? '-40px' : '-60px' },
-          transition: { duration, delay: isMobile ? delay * 0.6 : delay, ease },
+          transition: { duration, delay, ease },
         };
 
   const MotionDiv = !shouldAnimate ? 'div' : motion.div;
@@ -46,9 +54,9 @@ export function HowItWorksSection({ showTitle = true }: HowItWorksSectionProps) 
       <Container>
         {showTitle && (
           <SectionTitle
-            badge="Как это работает"
-            title="Три простых шага"
-            subtitle="От первого сообщения до результата"
+            badge={t('how.badge')}
+            title={t('how.title')}
+            subtitle={t('how.subtitle')}
           />
         )}
 
@@ -72,10 +80,10 @@ export function HowItWorksSection({ showTitle = true }: HowItWorksSectionProps) 
                   </div>
 
                   <h3 className="text-lg font-semibold text-warm-900 mb-3">
-                    {step.title}
+                    {language === 'kz' ? step.titleKz : step.titleRu}
                   </h3>
                   <p className="text-warm-500 text-[15px] leading-relaxed">
-                    {step.description}
+                    {language === 'kz' ? step.descKz : step.descRu}
                   </p>
                 </div>
               </MotionDiv>
