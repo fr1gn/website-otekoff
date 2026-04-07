@@ -1,12 +1,13 @@
 import { Link } from 'react-router-dom';
 import { Container } from './Container';
+import { useLanguage } from '../../context/LanguageContext';
 
 const footerLinks = {
   navigation: [
-    { name: 'О продукте', href: '/about' },
-    { name: 'Цены', href: '/pricing' },
-    { name: 'Как это работает', href: '/how-it-works' },
-    { name: 'FAQ', href: '/faq' },
+    { nameRu: 'О продукте', nameKz: 'Өнім туралы', href: '/about' },
+    { nameRu: 'Цены', nameKz: 'Бағалар', href: '/pricing' },
+    { nameRu: 'Как это работает', nameKz: 'Қалай жұмыс істейді', href: '/how-it-works' },
+    { nameRu: 'FAQ', nameKz: 'FAQ', href: '/faq' },
   ],
   social: [
     {
@@ -31,6 +32,8 @@ const footerLinks = {
 };
 
 export function Footer() {
+  const { language } = useLanguage();
+
   return (
     <footer className="bg-warm-900 text-white py-12 md:py-16 pb-28 md:pb-16">
       <Container>
@@ -48,7 +51,9 @@ export function Footer() {
               </span>
             </Link>
             <p className="text-white/60 text-sm leading-relaxed max-w-sm mb-6">
-              Натуральный продукт для снижения отёчности. Производство в Казахстане, город Астана.
+              {language === 'kz'
+                ? 'Ісікті азайтуға арналған табиғи өнім. Қазақстанда өндірілген, Астана қаласы.'
+                : 'Натуральный продукт для снижения отёчности. Производство в Казахстане, город Астана.'}
             </p>
             {/* Social Links */}
             <div className="flex items-center gap-3">
@@ -69,15 +74,15 @@ export function Footer() {
 
           {/* Navigation */}
           <div className="md:col-span-3 md:col-start-7">
-            <h4 className="font-semibold text-sm mb-4 text-white/90">Навигация</h4>
+            <h4 className="font-semibold text-sm mb-4 text-white/90">{language === 'kz' ? 'Навигация' : 'Навигация'}</h4>
             <ul className="space-y-3">
               {footerLinks.navigation.map((link) => (
-                <li key={link.name}>
+                <li key={link.nameRu}>
                   <Link
                     to={link.href}
                     className="text-white/60 hover:text-white transition-colors text-sm"
                   >
-                    {link.name}
+                    {language === 'kz' ? link.nameKz : link.nameRu}
                   </Link>
                 </li>
               ))}
@@ -86,7 +91,7 @@ export function Footer() {
 
           {/* Contact */}
           <div className="md:col-span-3">
-            <h4 className="font-semibold text-sm mb-4 text-white/90">Контакты</h4>
+            <h4 className="font-semibold text-sm mb-4 text-white/90">{language === 'kz' ? 'Байланыс' : 'Контакты'}</h4>
             <ul className="space-y-3">
               <li>
                 <a
@@ -109,7 +114,7 @@ export function Footer() {
                 </a>
               </li>
             </ul>
-            <p className="text-white/40 text-xs mt-5">Казахстан, Астана</p>
+            <p className="text-white/40 text-xs mt-5">{language === 'kz' ? 'Қазақстан, Астана' : 'Казахстан, Астана'}</p>
           </div>
         </div>
 
@@ -120,10 +125,10 @@ export function Footer() {
           </p>
           <div className="flex items-center gap-6">
             <Link to="/faq" className="text-white/40 hover:text-white/70 text-sm transition-colors">
-              Помощь
+              {language === 'kz' ? 'Көмек' : 'Помощь'}
             </Link>
             <Link to="/contact" className="text-white/40 hover:text-white/70 text-sm transition-colors">
-              Контакты
+              {language === 'kz' ? 'Байланыс' : 'Контакты'}
             </Link>
           </div>
         </div>

@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import type { Variants, HTMLMotionProps } from 'framer-motion';
 import { motion } from 'framer-motion';
-import { useReducedMotion } from '../../hooks/useReducedMotion';
+import { useOptimizedAnimation } from '../../hooks/useReducedMotion';
 import {
   fadeUp,
   fadeIn,
@@ -31,11 +31,7 @@ export function MotionWrapper({
   className = '',
   ...props
 }: MotionWrapperProps) {
-  const prefersReducedMotion = useReducedMotion();
-
-  if (prefersReducedMotion) {
-    return <div className={className}>{children}</div>;
-  }
+  const { duration, ease } = useOptimizedAnimation();
 
   const selectedVariant = variantMap[variant];
   const variantsWithDelay: Variants = {
@@ -46,6 +42,8 @@ export function MotionWrapper({
         ...(typeof selectedVariant.visible === 'object' && 'transition' in selectedVariant.visible
           ? selectedVariant.visible.transition
           : {}),
+        duration,
+        ease,
         delay,
       },
     },
@@ -72,11 +70,7 @@ interface StaggerContainerProps {
 }
 
 export function StaggerContainer({ children, className = '', delay = 0 }: StaggerContainerProps) {
-  const prefersReducedMotion = useReducedMotion();
-
-  if (prefersReducedMotion) {
-    return <div className={className}>{children}</div>;
-  }
+  const { stagger } = useOptimizedAnimation();
 
   const containerWithDelay: Variants = {
     hidden: staggerContainer.hidden,
@@ -86,6 +80,7 @@ export function StaggerContainer({ children, className = '', delay = 0 }: Stagge
         ...(typeof staggerContainer.visible === 'object' && 'transition' in staggerContainer.visible
           ? staggerContainer.visible.transition
           : {}),
+        staggerChildren: stagger,
         delayChildren: delay + 0.1,
       },
     },
@@ -110,12 +105,6 @@ interface StaggerItemProps {
 }
 
 export function StaggerItem({ children, className = '' }: StaggerItemProps) {
-  const prefersReducedMotion = useReducedMotion();
-
-  if (prefersReducedMotion) {
-    return <div className={className}>{children}</div>;
-  }
-
   return (
     <motion.div variants={staggerItem} className={className}>
       {children}

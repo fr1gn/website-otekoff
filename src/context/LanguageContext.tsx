@@ -25,7 +25,7 @@ const translations: Record<Language, Record<string, string>> = {
     // Hero
     'hero.title': 'Домашний уход против отёков',
     'hero.subtitle': 'Лёгкость тела — уже после первой процедуры',
-    'hero.description': 'Минеральный комплекс для ванны и душа. Снимает отёчность, расслабляет и заряжает энергией — прямо у вас дома.',
+    'hero.description': 'Минеральный комплекс для ванны и душа. Помогает справиться с отёчностью, вернуть лёгкость и расслабиться — прямо у вас дома.',
 
     // Buttons
     'btn.whatsapp': 'Написать в WhatsApp',
@@ -37,12 +37,12 @@ const translations: Record<Language, Record<string, string>> = {
     // Features
     'features.badge': 'Почему OtekOFF',
     'features.title': 'Что делает продукт особенным',
-    'features.subtitle': 'Натуральный минеральный комплекс для домашнего SPA-ухода',
+    'features.subtitle': 'Натуральный состав, который работает через тепло, воду и минеральную среду',
 
     // Benefits
     'benefits.badge': 'Чем полезно',
     'benefits.title': 'Что вы почувствуете',
-    'benefits.subtitle': 'Результаты, которые отмечают наши клиенты',
+    'benefits.subtitle': 'Что отмечают наши клиенты после процедур',
 
     // Instruction
     'instruction.badge': 'Инструкция',
@@ -67,8 +67,8 @@ const translations: Record<Language, Record<string, string>> = {
 
     // HowItWorks
     'how.badge': 'Как это работает',
-    'how.title': 'Простой путь к результату',
-    'how.subtitle': 'Три шага — от консультации до эффекта',
+    'how.title': 'Как работает OtekOFF',
+    'how.subtitle': 'Тепло, минеральный состав и поддержка естественных процессов организма',
 
     // FAQ
     'faq.badge': 'FAQ',
@@ -108,7 +108,7 @@ const translations: Record<Language, Record<string, string>> = {
     // Hero
     'hero.title': 'Ісікке қарсы үйде күтім',
     'hero.subtitle': 'Дене жеңілдігі — алғашқы рәсімнен кейін',
-    'hero.description': 'Ванна мен душқа арналған минералды кешен. Ісікті алады, демалдырады және энергия береді — үйіңізде.',
+    'hero.description': 'Ванна мен душқа арналған минералды кешен. Ісікпен күресуге, жеңілдікті қайтаруға және демалуға көмектеседі — үйіңізде.',
 
     // Buttons
     'btn.whatsapp': 'WhatsApp-қа жазу',
@@ -120,12 +120,12 @@ const translations: Record<Language, Record<string, string>> = {
     // Features
     'features.badge': 'Неге OtekOFF',
     'features.title': 'Өнімді ерекше ететін не',
-    'features.subtitle': 'Үйдегі SPA күтіміне арналған табиғи минералды кешен',
+    'features.subtitle': 'Жылылық, су және минералды орта арқылы жұмыс істейтін табиғи құрам',
 
     // Benefits
     'benefits.badge': 'Неге пайдалы',
     'benefits.title': 'Не сезінесіз',
-    'benefits.subtitle': 'Клиенттеріміз байқайтын нәтижелер',
+    'benefits.subtitle': 'Рәсімдерден кейін клиенттеріміз байқайтын нәтижелер',
 
     // Instruction
     'instruction.badge': 'Нұсқаулық',
@@ -150,8 +150,8 @@ const translations: Record<Language, Record<string, string>> = {
 
     // HowItWorks
     'how.badge': 'Қалай жұмыс істейді',
-    'how.title': 'Нәтижеге қарапайым жол',
-    'how.subtitle': 'Үш қадам — кеңестен нәтижеге дейін',
+    'how.title': 'OtekOFF қалай жұмыс істейді',
+    'how.subtitle': 'Жылылық, минералды құрам және ағзаның табиғи процестерін қолдау',
 
     // FAQ
     'faq.badge': 'FAQ',

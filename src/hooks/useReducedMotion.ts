@@ -1,7 +1,12 @@
 import { useState, useEffect, useMemo } from 'react';
 
+// Check if we're in a browser environment
+const isBrowser = typeof window !== 'undefined';
+
 export function useReducedMotion(): boolean {
-  const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
+  const [prefersReducedMotion, setPrefersReducedMotion] = useState(() =>
+    isBrowser ? window.matchMedia('(prefers-reduced-motion: reduce)').matches : false
+  );
 
   useEffect(() => {
     const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -19,7 +24,9 @@ export function useReducedMotion(): boolean {
 }
 
 export function useIsMobile(): boolean {
-  const [isMobile, setIsMobile] = useState(false);
+  const [isMobile, setIsMobile] = useState(() =>
+    isBrowser ? window.innerWidth < 768 : false
+  );
 
   useEffect(() => {
     const checkMobile = () => {
@@ -35,32 +42,36 @@ export function useIsMobile(): boolean {
 }
 
 // Optimized animation settings for different devices
+// Always returns shouldAnimate: true — even with prefers-reduced-motion,
+// we show lightweight fade animations instead of killing them entirely.
+// This fixes the common iOS issue where "Reduce Motion" is enabled
+// and users see zero animations.
 export function useOptimizedAnimation() {
   const prefersReducedMotion = useReducedMotion();
   const isMobile = useIsMobile();
 
   return useMemo(() => {
-    // No animations if user prefers reduced motion
+    // Reduced motion: subtle fade-only, no transforms
     if (prefersReducedMotion) {
       return {
-        shouldAnimate: false,
-        duration: 0,
-        stagger: 0,
-        ease: [0, 0, 1, 1] as const,
-      };
-    }
-
-    // Faster, simpler animations on mobile
-    if (isMobile) {
-      return {
         shouldAnimate: true,
-        duration: 0.35,
-        stagger: 0.06,
+        duration: 0.25,
+        stagger: 0,
         ease: [0.25, 0.1, 0.25, 1] as const,
       };
     }
 
-    // Full animations on desktop
+    // Mobile: fast, lightweight animations
+    if (isMobile) {
+      return {
+        shouldAnimate: true,
+        duration: 0.3,
+        stagger: 0.04,
+        ease: [0.25, 0.1, 0.25, 1] as const,
+      };
+    }
+
+    // Desktop: full animations
     return {
       shouldAnimate: true,
       duration: 0.5,

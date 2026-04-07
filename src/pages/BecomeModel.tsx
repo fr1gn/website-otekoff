@@ -4,62 +4,80 @@ import { Container } from '../components/layout/Container';
 import { Card } from '../components/ui/Card';
 import { Button } from '../components/ui/Button';
 import { SectionTitle } from '../components/ui/SectionTitle';
-
-const benefits = [
-  {
-    icon: (
-      <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v13m0-13V6a2 2 0 112 2h-2zm0 0V5.5A2.5 2.5 0 109.5 8H12zm-7 4h14M5 12a2 2 0 110-4h14a2 2 0 110 4M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7" />
-      </svg>
-    ),
-    title: 'Бесплатное тестирование',
-    description: 'Возможность попробовать продукт без обязательств',
-  },
-  {
-    icon: (
-      <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
-      </svg>
-    ),
-    title: 'Персональное сопровождение',
-    description: 'Индивидуальный подход и постоянная поддержка',
-  },
-  {
-    icon: (
-      <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-      </svg>
-    ),
-    title: 'Обратная связь',
-    description: 'Ваш опыт поможет улучшить продукт',
-  },
-  {
-    icon: (
-      <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z" />
-      </svg>
-    ),
-    title: 'Особые условия',
-    description: 'Эксклюзивные предложения для участников',
-  },
-];
-
-const requirements = [
-  'Интерес к wellness и заботе о здоровье',
-  'Готовность следовать рекомендациям',
-  'Возможность поделиться честной обратной связью',
-  'Проживание в Казахстане',
-];
+import { useLanguage } from '../context/LanguageContext';
 
 export function BecomeModel() {
+  const { language } = useLanguage();
+
+  const benefits = [
+    {
+      icon: (
+        <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v13m0-13V6a2 2 0 112 2h-2zm0 0V5.5A2.5 2.5 0 109.5 8H12zm-7 4h14M5 12a2 2 0 110-4h14a2 2 0 110 4M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7" />
+        </svg>
+      ),
+      titleRu: 'Бесплатное тестирование',
+      titleKz: 'Тегін тестілеу',
+      descRu: 'Возможность попробовать продукт без обязательств',
+      descKz: 'Міндеттемесіз өнімді сынап көру мүмкіндігі',
+    },
+    {
+      icon: (
+        <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
+        </svg>
+      ),
+      titleRu: 'Персональное сопровождение',
+      titleKz: 'Жеке сүйемелдеу',
+      descRu: 'Индивидуальный подход и постоянная поддержка',
+      descKz: 'Жеке тәсіл және тұрақты қолдау',
+    },
+    {
+      icon: (
+        <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+      ),
+      titleRu: 'Обратная связь',
+      titleKz: 'Кері байланыс',
+      descRu: 'Ваш опыт поможет улучшить продукт',
+      descKz: 'Сіздің тәжірибеңіз өнімді жақсартуға көмектеседі',
+    },
+    {
+      icon: (
+        <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z" />
+        </svg>
+      ),
+      titleRu: 'Особые условия',
+      titleKz: 'Ерекше шарттар',
+      descRu: 'Эксклюзивные предложения для участников',
+      descKz: 'Қатысушыларға арналған эксклюзивті ұсыныстар',
+    },
+  ];
+
+  const requirements = language === 'kz'
+    ? [
+        'Өзіне күтім жасауға және денсаулыққа қызығушылық',
+        'Ұсыныстарды орындауға дайындық',
+        'Адал кері байланыс бөлісу мүмкіндігі',
+        'Қазақстанда тұру',
+      ]
+    : [
+        'Интерес к уходу за собой и заботе о здоровье',
+        'Готовность следовать рекомендациям',
+        'Возможность поделиться честной обратной связью',
+        'Проживание в Казахстане',
+      ];
+
   return (
     <>
       <Hero
-        title="Станьте моделью"
+        title={language === 'kz' ? 'Модель болыңыз' : 'Станьте моделью'}
         subtitle="OtekOFF"
-        description="Получите подробности и условия участия через WhatsApp"
+        description={language === 'kz' ? 'WhatsApp арқылы қатысу толықтамалары мен шарттарын алыңыз' : 'Получите подробности и условия участия через WhatsApp'}
         showButtons={false}
-        badge="Особое предложение"
+        badge={language === 'kz' ? 'Ерекше ұсыныс' : 'Особое предложение'}
       />
 
       {/* What is it */}
@@ -68,23 +86,24 @@ export function BecomeModel() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div>
               <SectionTitle
-                title="Что значит стать моделью?"
-                subtitle="Уникальная возможность протестировать продукт"
+                title={language === 'kz' ? 'Модель болу нені білдіреді?' : 'Что значит стать моделью?'}
+                subtitle={language === 'kz' ? 'Өнімді сынап көрудің бірегей мүмкіндігі' : 'Уникальная возможность протестировать продукт'}
                 centered={false}
               />
               <div className="space-y-4 text-slate-600">
-                <p>
-                  Программа «Стать моделью» — это возможность протестировать
-                  наш продукт на особых условиях и поделиться своим опытом.
-                </p>
-                <p>
-                  Мы ищем людей, которым интересно попробовать продукт и
-                  дать честную обратную связь. Это поможет нам становиться лучше,
-                  а вам — получить продукт на специальных условиях.
-                </p>
-                <p className="font-medium text-secondary-600">
-                  Количество мест ограничено. Условия уточняются в WhatsApp.
-                </p>
+                {language === 'kz' ? (
+                  <>
+                    <p>«Модель болу» бағдарламасы — бұл біздің өнімімізді ерекше шарттармен сынап көріп, өз тәжірибеңізбен бөлісу мүмкіндігі.</p>
+                    <p>Біз өнімді сынап көріп, адал кері байланыс бергісі келетін адамдарды іздейміз. Бұл бізге жақсаруға көмектеседі, ал сізге — өнімді ерекше шарттармен алуға.</p>
+                    <p className="font-medium text-secondary-600">Орындар саны шектеулі. Шарттар WhatsApp-та нақтыланады.</p>
+                  </>
+                ) : (
+                  <>
+                    <p>Программа «Стать моделью» — это возможность протестировать наш продукт на особых условиях и поделиться своим опытом.</p>
+                    <p>Мы ищем людей, которым интересно попробовать продукт и дать честную обратную связь. Это поможет нам становиться лучше, а вам — получить продукт на специальных условиях.</p>
+                    <p className="font-medium text-secondary-600">Количество мест ограничено. Условия уточняются в WhatsApp.</p>
+                  </>
+                )}
               </div>
             </div>
             <div className="relative">
@@ -95,8 +114,8 @@ export function BecomeModel() {
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z" />
                     </svg>
                   </div>
-                  <h3 className="text-2xl font-bold mb-2">Особые условия</h3>
-                  <p className="text-slate-400 mb-6">Для отобранных участников</p>
+                  <h3 className="text-2xl font-bold mb-2">{language === 'kz' ? 'Ерекше шарттар' : 'Особые условия'}</h3>
+                  <p className="text-slate-400 mb-6">{language === 'kz' ? 'Таңдалған қатысушылар үшін' : 'Для отобранных участников'}</p>
                   <Button
                     variant="whatsapp"
                     size="lg"
@@ -107,7 +126,7 @@ export function BecomeModel() {
                       </svg>
                     }
                   >
-                    Узнать условия
+                    {language === 'kz' ? 'Шарттарды білу' : 'Узнать условия'}
                   </Button>
                 </div>
               </Card>
@@ -120,9 +139,9 @@ export function BecomeModel() {
       <section className="py-16 md:py-24 bg-gradient-to-b from-white to-secondary-50/30">
         <Container>
           <SectionTitle
-            badge="Преимущества"
-            title="Что вы получаете"
-            subtitle="Уникальные возможности для участников программы"
+            badge={language === 'kz' ? 'Артықшылықтар' : 'Преимущества'}
+            title={language === 'kz' ? 'Сіз не аласыз' : 'Что вы получаете'}
+            subtitle={language === 'kz' ? 'Бағдарлама қатысушылары үшін бірегей мүмкіндіктер' : 'Уникальные возможности для участников программы'}
           />
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -132,10 +151,10 @@ export function BecomeModel() {
                   {benefit.icon}
                 </div>
                 <h3 className="text-lg font-semibold text-slate-900 mb-2">
-                  {benefit.title}
+                  {language === 'kz' ? benefit.titleKz : benefit.titleRu}
                 </h3>
                 <p className="text-slate-600 text-sm">
-                  {benefit.description}
+                  {language === 'kz' ? benefit.descKz : benefit.descRu}
                 </p>
               </Card>
             ))}
@@ -147,8 +166,8 @@ export function BecomeModel() {
       <section className="py-16 md:py-24">
         <Container size="md">
           <SectionTitle
-            title="Кому это подходит"
-            subtitle="Основные критерии для участия в программе"
+            title={language === 'kz' ? 'Кімге қолайлы' : 'Кому это подходит'}
+            subtitle={language === 'kz' ? 'Бағдарламаға қатысу үшін негізгі критерийлер' : 'Основные критерии для участия в программе'}
           />
 
           <Card className="max-w-2xl mx-auto">
@@ -172,9 +191,9 @@ export function BecomeModel() {
       <section className="py-16 md:py-24 bg-gradient-to-b from-secondary-50/30 to-white">
         <Container>
           <SectionTitle
-            badge="Как подать заявку"
-            title="Три простых шага"
-            subtitle="Процесс участия в программе"
+            badge={language === 'kz' ? 'Өтініш қалай беруге болады' : 'Как подать заявку'}
+            title={language === 'kz' ? 'Үш қарапайым қадам' : 'Три простых шага'}
+            subtitle={language === 'kz' ? 'Бағдарламаға қатысу процесі' : 'Процесс участия в программе'}
           />
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
@@ -183,10 +202,10 @@ export function BecomeModel() {
                 1
               </div>
               <h3 className="text-lg font-semibold text-slate-900 mb-2">
-                Напишите в WhatsApp
+                {language === 'kz' ? 'WhatsApp-қа жазыңыз' : 'Напишите в WhatsApp'}
               </h3>
               <p className="text-slate-600 text-sm">
-                Отправьте сообщение с пометкой "Хочу стать моделью"
+                {language === 'kz' ? '«Модель болғым келеді» деген белгімен хабарлама жіберіңіз' : 'Отправьте сообщение с пометкой "Хочу стать моделью"'}
               </p>
             </div>
 
@@ -195,10 +214,10 @@ export function BecomeModel() {
                 2
               </div>
               <h3 className="text-lg font-semibold text-slate-900 mb-2">
-                Ответьте на вопросы
+                {language === 'kz' ? 'Сұрақтарға жауап беріңіз' : 'Ответьте на вопросы'}
               </h3>
               <p className="text-slate-600 text-sm">
-                Мы зададим несколько вопросов, чтобы понять, подходит ли вам программа
+                {language === 'kz' ? 'Бағдарлама сізге қолайлы ма екенін түсіну үшін бірнеше сұрақ қоямыз' : 'Мы зададим несколько вопросов, чтобы понять, подходит ли вам программа'}
               </p>
             </div>
 
@@ -207,10 +226,10 @@ export function BecomeModel() {
                 3
               </div>
               <h3 className="text-lg font-semibold text-slate-900 mb-2">
-                Получите ответ
+                {language === 'kz' ? 'Жауап алыңыз' : 'Получите ответ'}
               </h3>
               <p className="text-slate-600 text-sm">
-                Мы свяжемся с вами с подробностями об условиях участия
+                {language === 'kz' ? 'Қатысу шарттары туралы толық мәліметпен байланысамыз' : 'Мы свяжемся с вами с подробностями об условиях участия'}
               </p>
             </div>
           </div>
@@ -218,8 +237,8 @@ export function BecomeModel() {
       </section>
 
       <CTASection
-        title="Готовы стать моделью?"
-        subtitle="Напишите нам в WhatsApp — количество мест ограничено"
+        title={language === 'kz' ? 'Модель болуға дайынсыз ба?' : 'Готовы стать моделью?'}
+        subtitle={language === 'kz' ? 'Бізге WhatsApp-қа жазыңыз — орындар саны шектеулі' : 'Напишите нам в WhatsApp — количество мест ограничено'}
         variant="gradient"
       />
     </>

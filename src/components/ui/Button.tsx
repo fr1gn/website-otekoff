@@ -1,6 +1,6 @@
 import type { ReactNode, MouseEventHandler } from 'react';
 import { motion } from 'framer-motion';
-import { useReducedMotion } from '../../hooks/useReducedMotion';
+import { useIsMobile } from '../../hooks/useReducedMotion';
 
 type ButtonVariant = 'primary' | 'secondary' | 'outline' | 'whatsapp' | 'instagram' | 'ghost';
 type ButtonSize = 'sm' | 'md' | 'lg';
@@ -49,14 +49,18 @@ export function Button({
   disabled,
   type = 'button',
 }: ButtonProps) {
-  const prefersReducedMotion = useReducedMotion();
+  const isMobile = useIsMobile();
 
   const baseStyles = 'inline-flex items-center justify-center font-semibold transition-all duration-200 cursor-pointer';
   const disabledStyles = disabled ? 'opacity-50 cursor-not-allowed' : '';
   const combinedStyles = `${baseStyles} ${variantStyles[variant]} ${sizeStyles[size]} ${disabledStyles} ${className}`;
 
-  const motionProps = prefersReducedMotion
-    ? {}
+  // Skip scale effects on mobile for better performance; keep tap feedback
+  const motionProps = isMobile
+    ? {
+        whileTap: { scale: 0.97 },
+        transition: { duration: 0.1 },
+      }
     : {
         whileHover: { scale: 1.02 },
         whileTap: { scale: 0.98 },
@@ -64,20 +68,6 @@ export function Button({
       };
 
   if (href) {
-    if (prefersReducedMotion) {
-      return (
-        <a
-          href={href}
-          target="_blank"
-          rel="noopener noreferrer"
-          className={combinedStyles}
-        >
-          {icon}
-          {children}
-        </a>
-      );
-    }
-
     return (
       <motion.a
         href={href}
@@ -89,20 +79,6 @@ export function Button({
         {icon}
         {children}
       </motion.a>
-    );
-  }
-
-  if (prefersReducedMotion) {
-    return (
-      <button
-        className={combinedStyles}
-        onClick={onClick}
-        disabled={disabled}
-        type={type}
-      >
-        {icon}
-        {children}
-      </button>
     );
   }
 

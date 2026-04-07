@@ -2,7 +2,7 @@ import { useState, useEffect, useCallback, useRef } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Container } from './Container';
-import { useReducedMotion } from '../../hooks/useReducedMotion';
+import { useIsMobile } from '../../hooks/useReducedMotion';
 import { useLanguage } from '../../context/LanguageContext';
 
 interface NavItem {
@@ -29,7 +29,7 @@ export function Header() {
   const [isLangOpen, setIsLangOpen] = useState(false);
   const langRef = useRef<HTMLDivElement>(null);
   const location = useLocation();
-  const prefersReducedMotion = useReducedMotion();
+  const isMobile = useIsMobile();
   const { language, setLanguage, t } = useLanguage();
 
   const isActive = (item: NavItem) => {
@@ -84,7 +84,9 @@ export function Header() {
       <header
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
           isScrolled
-            ? 'bg-white/95 backdrop-blur-lg shadow-sm'
+            ? isMobile
+              ? 'bg-white shadow-sm'
+              : 'bg-white/95 backdrop-blur-lg shadow-sm'
             : 'bg-transparent'
         }`}
       >
@@ -119,7 +121,7 @@ export function Header() {
                   }`}
                 >
                   {t(item.nameKey)}
-                  {isActive(item) && !prefersReducedMotion && (
+                  {isActive(item) && (
                     <motion.span
                       layoutId="activeNav"
                       className="absolute -bottom-0.5 left-0 right-0 h-0.5 bg-secondary-500 rounded-full"
@@ -246,7 +248,7 @@ export function Header() {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               transition={{ duration: 0.2 }}
-              className="fixed inset-0 bg-warm-900/20 backdrop-blur-sm z-40 xl:hidden"
+              className="fixed inset-0 bg-warm-900/30 z-40 xl:hidden"
               onClick={() => setIsMenuOpen(false)}
             />
 

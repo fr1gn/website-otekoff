@@ -3,25 +3,33 @@ import { motion } from 'framer-motion';
 import { Container } from '../layout/Container';
 import { Button } from '../ui/Button';
 import { useOptimizedAnimation, useIsMobile } from '../../hooks/useReducedMotion';
+import { useLanguage } from '../../context/LanguageContext';
 
 const benefits = [
   {
-    title: 'Бесплатное тестирование',
-    description: 'Возможность попробовать продукт без обязательств',
+    titleRu: 'Бесплатное тестирование',
+    titleKz: 'Тегін сынақтан өткізу',
+    descRu: 'Возможность попробовать продукт без обязательств',
+    descKz: 'Өнімді міндеттемесіз сынап көру мүмкіндігі',
   },
   {
-    title: 'Персональное сопровождение',
-    description: 'Индивидуальный подход и поддержка на каждом этапе',
+    titleRu: 'Персональное сопровождение',
+    titleKz: 'Жеке сүйемелдеу',
+    descRu: 'Индивидуальный подход и поддержка на каждом этапе',
+    descKz: 'Әр кезеңде жеке тәсіл мен қолдау',
   },
   {
-    title: 'Ограниченные места',
-    description: 'Только для отобранных участников программы',
+    titleRu: 'Ограниченные места',
+    titleKz: 'Шектеулі орындар',
+    descRu: 'Только для отобранных участников программы',
+    descKz: 'Тек бағдарламаның іріктелген қатысушылары үшін',
   },
 ];
 
 export function BecomeModelSection() {
   const { shouldAnimate, duration, ease } = useOptimizedAnimation();
   const isMobile = useIsMobile();
+  const { language, t } = useLanguage();
 
   const fadeIn = (delay: number) =>
     !shouldAnimate
@@ -48,14 +56,13 @@ export function BecomeModelSection() {
           {/* Left side - Text content */}
           <MotionDiv {...fadeIn(0)}>
             <span className="inline-block px-4 py-1.5 bg-secondary-100 text-secondary-700 rounded-full text-sm font-medium mb-6">
-              Особое предложение
+              {t('model.badge')}
             </span>
             <h2 className="heading-lg text-warm-900 mb-6">
-              Хотите стать моделью?
+              {t('model.title')}
             </h2>
             <p className="text-lg text-warm-600 mb-8 leading-relaxed">
-              Протестируйте продукт и получите подробности в WhatsApp.
-              Количество мест ограничено.
+              {t('model.description')}
             </p>
             <div className="flex flex-col sm:flex-row gap-4">
               <Button
@@ -68,7 +75,7 @@ export function BecomeModelSection() {
                   </svg>
                 }
               >
-                Подать заявку
+                {t('btn.apply')}
               </Button>
               <Link to="/become-model">
                 <Button
@@ -76,7 +83,7 @@ export function BecomeModelSection() {
                   size="lg"
                   className="border-secondary-300 text-secondary-700 hover:bg-secondary-50 hover:border-secondary-400"
                 >
-                  Узнать больше
+                  {t('btn.learnMore')}
                 </Button>
               </Link>
             </div>
@@ -98,8 +105,8 @@ export function BecomeModelSection() {
                       </svg>
                     </div>
                     <div>
-                      <h4 className="font-semibold text-warm-900 mb-1">{benefit.title}</h4>
-                      <p className="text-warm-500 text-sm leading-relaxed">{benefit.description}</p>
+                      <h4 className="font-semibold text-warm-900 mb-1">{language === 'kz' ? benefit.titleKz : benefit.titleRu}</h4>
+                      <p className="text-warm-500 text-sm leading-relaxed">{language === 'kz' ? benefit.descKz : benefit.descRu}</p>
                     </div>
                   </MotionDiv>
                 ))}

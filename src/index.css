@@ -137,7 +137,6 @@ button:focus-visible {
   display: flex;
   align-items: center;
   justify-content: center;
-  will-change: transform, opacity;
 }
 
 .product-image-glow {
@@ -155,29 +154,51 @@ button:focus-visible {
   filter: drop-shadow(0 25px 50px rgba(0, 0, 0, 0.12)) drop-shadow(0 10px 20px rgba(12, 140, 233, 0.08));
 }
 
-/* Mobile optimizations - reduce heavy effects */
+/* Mobile optimizations - remove GPU-heavy effects */
 @media (max-width: 767px) {
   .hero-glow,
   .hero-glow-accent {
-    filter: blur(30px);
-    opacity: 0.7;
+    filter: none;
+    opacity: 0.5;
+    background: radial-gradient(circle, rgba(12, 140, 233, 0.04) 0%, transparent 60%);
   }
 
   .product-image-glow {
-    filter: blur(25px);
-    opacity: 0.8;
+    filter: none;
+    opacity: 0.6;
+    background: radial-gradient(circle, rgba(12, 140, 233, 0.08) 0%, transparent 60%);
   }
 
   .product-image {
-    filter: drop-shadow(0 15px 30px rgba(0, 0, 0, 0.1));
+    filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.08));
   }
 
   .card-premium:hover {
     transform: none;
+    box-shadow: var(--shadow-sm);
   }
 
   .glass {
-    backdrop-filter: blur(10px);
+    backdrop-filter: none;
+    background: rgba(255, 255, 255, 0.95);
+  }
+
+  /* Remove heavy blur from CTA decorative elements */
+  .blur-3xl {
+    filter: none !important;
+    opacity: 0.3;
+  }
+
+  /* Disable transition on cards for smoother scroll */
+  .card-premium {
+    transition: none;
+  }
+
+  /* Disable box-shadow transitions on buttons for performance */
+  .shadow-\[0_4px_14px_rgba\(37\,211\,102\,0\.3\)\],
+  .shadow-\[0_4px_14px_rgba\(12\,140\,233\,0\.2\)\],
+  .shadow-\[0_4px_14px_rgba\(225\,48\,108\,0\.3\)\] {
+    transition: background-color 0.2s ease, color 0.2s ease;
   }
 }
 
@@ -255,7 +276,6 @@ button:focus-visible {
   padding: 1rem;
   padding-bottom: max(1rem, env(safe-area-inset-bottom));
   background: linear-gradient(to top, rgba(255, 255, 255, 0.98) 0%, rgba(255, 255, 255, 0.95) 70%, transparent 100%);
-  backdrop-filter: blur(8px);
 }
 
 .sticky-whatsapp-btn {
@@ -403,13 +423,19 @@ button:focus-visible {
   animation: fade-in 0.4s ease-out forwards;
 }
 
-/* Reduced motion */
+/* Reduced motion - allow short opacity transitions, disable heavy animations */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
   *::after {
-    animation-duration: 0.01ms !important;
+    animation-duration: 0.2s !important;
     animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+    transition-duration: 0.2s !important;
+  }
+
+  .hero-glow,
+  .hero-glow-accent,
+  .product-image-glow {
+    filter: none !important;
   }
 }
