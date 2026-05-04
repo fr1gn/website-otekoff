@@ -4,6 +4,7 @@ import { Button } from '../ui/Button';
 import { Badge } from '../ui/Badge';
 import { useOptimizedAnimation, useIsMobile } from '../../hooks/useReducedMotion';
 import { useLanguage } from '../../context/LanguageContext';
+import { getWhatsAppUrl } from '../../lib/whatsapp';
 
 interface HeroProps {
   title: string;
@@ -24,7 +25,7 @@ export function Hero({
 }: HeroProps) {
   const { shouldAnimate, duration, ease } = useOptimizedAnimation();
   const isMobile = useIsMobile();
-  const { t } = useLanguage();
+  const { language, t } = useLanguage();
 
   // Simpler animations for mobile (smaller movement), full animations for desktop
   const fadeIn = (delay: number = 0) =>
@@ -99,7 +100,7 @@ export function Hero({
                       <Button
                         variant="whatsapp"
                         size="lg"
-                        href="https://wa.me/77082686979"
+                        href={getWhatsAppUrl(language)}
                         className="w-full sm:w-auto"
                         icon={
                           <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
@@ -176,7 +177,7 @@ export function Hero({
                     <Button
                       variant="whatsapp"
                       size="lg"
-                      href="https://wa.me/77082686979"
+                      href={getWhatsAppUrl(language)}
                       className="w-full sm:w-auto"
                       icon={
                         <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">

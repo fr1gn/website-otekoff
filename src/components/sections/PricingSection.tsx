@@ -4,6 +4,7 @@ import { Button } from '../ui/Button';
 import { SectionTitle } from '../ui/SectionTitle';
 import { useOptimizedAnimation, useIsMobile } from '../../hooks/useReducedMotion';
 import { useLanguage } from '../../context/LanguageContext';
+import { getWhatsAppUrl } from '../../lib/whatsapp';
 
 const packages = [
   {
@@ -99,38 +100,45 @@ export function PricingSection({ showTitle = true }: PricingSectionProps) {
                 }`}
               >
                 {pkg.popular && (
-                  <div className="absolute -top-3 left-4">
+                  <div className="absolute -top-3.5 left-4">
                     <span className="inline-block px-3 py-1 bg-secondary-500 text-white text-xs font-semibold rounded-full shadow-md">
                       {t('pricing.popular')}
                     </span>
                   </div>
                 )}
 
-                <div className="flex items-center justify-between gap-4">
-                  <div>
-                    <p className="text-sm text-warm-500 mb-1">{getDescription(pkg)}</p>
-                    <div className="flex items-baseline gap-2">
-                      <span className={`text-3xl font-bold ${pkg.popular ? 'text-secondary-600' : 'text-warm-900'}`}>
+                <div className={pkg.popular ? 'pt-1' : ''}>
+                  {/* Top row: description + quantity */}
+                  <div className="flex items-center justify-between gap-2 mb-3">
+                    <p className="text-sm text-warm-500">{getDescription(pkg)}</p>
+                    <div className="flex items-baseline gap-1.5">
+                      <span className={`text-2xl font-bold ${pkg.popular ? 'text-secondary-600' : 'text-warm-900'}`}>
                         {pkg.quantity}
                       </span>
-                      <span className="text-warm-500">{getPackText(pkg.quantity)}</span>
+                      <span className="text-sm text-warm-500">{getPackText(pkg.quantity)}</span>
                     </div>
                   </div>
 
-                  <div className="text-right">
-                    <div className={`text-xl font-bold ${pkg.popular ? 'text-secondary-600' : 'text-warm-900'}`}>
-                      {pkg.price} ₸
-                    </div>
-                    <p className="text-xs text-warm-400">{pkg.pricePerUnit} ₸/{language === 'kz' ? 'дана' : 'шт'}</p>
-                  </div>
+                  {/* Divider */}
+                  <div className={`border-t mb-3 ${pkg.popular ? 'border-secondary-100' : 'border-warm-100'}`} />
 
-                  <Button
-                    variant={pkg.popular ? 'primary' : 'outline'}
-                    size="sm"
-                    href="https://wa.me/77082686979"
-                  >
-                    {btnLabel}
-                  </Button>
+                  {/* Price row + button */}
+                  <div className="flex items-center justify-between gap-3">
+                    <div>
+                      <div className={`text-2xl font-extrabold whitespace-nowrap ${pkg.popular ? 'text-secondary-600' : 'text-warm-900'}`}>
+                        {pkg.price} ₸
+                      </div>
+                      <p className="text-xs text-warm-400 mt-0.5">{pkg.pricePerUnit} ₸ / {language === 'kz' ? 'дана' : 'шт'}</p>
+                    </div>
+                    <Button
+                      variant={pkg.popular ? 'primary' : 'outline'}
+                      size="sm"
+                      href={getWhatsAppUrl(language)}
+                      className="shrink-0"
+                    >
+                      {btnLabel}
+                    </Button>
+                  </div>
                 </div>
               </div>
             </MotionDiv>
@@ -183,7 +191,7 @@ export function PricingSection({ showTitle = true }: PricingSectionProps) {
                     variant={pkg.popular ? 'primary' : 'outline'}
                     size={pkg.popular ? 'lg' : 'md'}
                     className="w-full"
-                    href="https://wa.me/77082686979"
+                    href={getWhatsAppUrl(language)}
                   >
                     {btnLabel}
                   </Button>

@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { Container } from './Container';
 import { useLanguage } from '../../context/LanguageContext';
+import { getWhatsAppUrl } from '../../lib/whatsapp';
 
 const footerLinks = {
   navigation: [
@@ -60,7 +61,7 @@ export function Footer() {
               {footerLinks.social.map((link) => (
                 <a
                   key={link.name}
-                  href={link.href}
+                  href={link.name === 'WhatsApp' ? getWhatsAppUrl(language) : link.href}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center text-white/70 hover:bg-white/20 hover:text-white transition-colors"
@@ -95,7 +96,7 @@ export function Footer() {
             <ul className="space-y-3">
               <li>
                 <a
-                  href="https://wa.me/77082686979"
+                  href={getWhatsAppUrl(language)}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-white/60 hover:text-white transition-colors text-sm"

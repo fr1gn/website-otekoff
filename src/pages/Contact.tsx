@@ -5,6 +5,7 @@ import { Card } from '../components/ui/Card';
 import { Button } from '../components/ui/Button';
 import { SectionTitle } from '../components/ui/SectionTitle';
 import { useLanguage } from '../context/LanguageContext';
+import { getWhatsAppUrl } from '../lib/whatsapp';
 
 export function Contact() {
   const { language } = useLanguage();
@@ -19,7 +20,7 @@ export function Contact() {
       title: 'WhatsApp',
       description: language === 'kz' ? 'Негізгі байланыс тәсілі. 15-30 минут ішінде жауап береміз.' : 'Основной способ связи. Отвечаем в течение 15-30 минут.',
       action: language === 'kz' ? 'Жазу' : 'Написать',
-      href: 'https://wa.me/77082686979',
+      href: getWhatsAppUrl(language),
       variant: 'whatsapp' as const,
     },
     {

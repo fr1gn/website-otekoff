@@ -9,6 +9,11 @@ import { TrustSection } from '../components/sections/TrustSection';
 import { BecomeModelSection } from '../components/sections/BecomeModelSection';
 import { FAQSection } from '../components/sections/FAQSection';
 import { CTASection } from '../components/sections/CTASection';
+import { SummarySection } from '../components/sections/SummarySection';
+import { PhytoIntroSection } from '../components/sections/PhytoIntroSection';
+import { ProductsSection } from '../components/sections/ProductsSection';
+import { PhytoGuideSection } from '../components/sections/PhytoGuideSection';
+import { PhytoPricingSection } from '../components/sections/PhytoPricingSection';
 import { useLanguage } from '../context/LanguageContext';
 
 export function Home() {
@@ -28,7 +33,8 @@ export function Home() {
         variant="gradient"
       />
       <HowItWorksSection />
-      <BenefitsSection />
+      <SummarySection />
+      <BenefitsSection limit={3} />
       <InstructionSection />
       <CTASection
         title={t('midcta.title')}
@@ -37,6 +43,11 @@ export function Home() {
       />
       <ReviewsSection />
       <PricingSection />
+      {/* Фитосистема — комплексный подход */}
+      <PhytoIntroSection />
+      <ProductsSection />
+      <PhytoGuideSection />
+      <PhytoPricingSection />
       <TrustSection />
       <BecomeModelSection />
       <FAQSection limit={4} />

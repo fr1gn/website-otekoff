@@ -1,5 +1,6 @@
 import { Hero } from '../components/sections/Hero';
 import { PricingSection } from '../components/sections/PricingSection';
+import { PhytoPricingSection } from '../components/sections/PhytoPricingSection';
 import { FAQSection } from '../components/sections/FAQSection';
 import { CTASection } from '../components/sections/CTASection';
 import { Container } from '../components/layout/Container';
@@ -41,6 +42,8 @@ export function Pricing() {
       />
 
       <PricingSection showTitle={false} />
+
+      <PhytoPricingSection />
 
       {/* Additional Info */}
       <section className="py-16 md:py-24 bg-gradient-to-b from-white to-secondary-50/30">

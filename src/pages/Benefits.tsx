@@ -16,7 +16,7 @@ export function Benefits() {
         badge={t('benefits.badge')}
       />
 
-      <BenefitsSection />
+      <BenefitsSection showDisclaimer />
 
       <CTASection
         title={t('cta.title')}

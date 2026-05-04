@@ -9,3 +9,8 @@ export { BecomeModelSection } from './BecomeModelSection';
 export { BenefitsSection } from './BenefitsSection';
 export { InstructionSection } from './InstructionSection';
 export { ReviewsSection } from './ReviewsSection';
+export { SummarySection } from './SummarySection';
+export { ProductsSection } from './ProductsSection';
+export { PhytoGuideSection } from './PhytoGuideSection';
+export { PhytoIntroSection } from './PhytoIntroSection';
+export { PhytoPricingSection } from './PhytoPricingSection';

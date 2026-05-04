@@ -1,8 +1,13 @@
+import { useLanguage } from '../../context/LanguageContext';
+import { getWhatsAppUrl } from '../../lib/whatsapp';
+
 export function StickyWhatsApp() {
+  const { language } = useLanguage();
+
   return (
     <div className="sticky-whatsapp">
       <a
-        href="https://wa.me/77082686979"
+        href={getWhatsAppUrl(language)}
         target="_blank"
         rel="noopener noreferrer"
         className="sticky-whatsapp-btn"

@@ -4,6 +4,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Container } from './Container';
 import { useIsMobile } from '../../hooks/useReducedMotion';
 import { useLanguage } from '../../context/LanguageContext';
+import { getWhatsAppUrl } from '../../lib/whatsapp';
 
 interface NavItem {
   nameKey: string;
@@ -287,7 +288,7 @@ export function Header() {
                 {/* Quick Actions */}
                 <div className="mt-6 pt-6 border-t border-warm-100">
                   <a
-                    href="https://wa.me/77082686979"
+                    href={getWhatsAppUrl(language)}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="flex items-center justify-center gap-2.5 w-full px-6 py-3.5 bg-[#25D366] text-white font-semibold rounded-xl active:scale-[0.98] transition-transform shadow-lg shadow-[#25D366]/20"

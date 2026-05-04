@@ -1,5 +1,6 @@
 import { Hero } from '../components/sections/Hero';
 import { HowItWorksSection } from '../components/sections/HowItWorksSection';
+import { SummarySection } from '../components/sections/SummarySection';
 import { CTASection } from '../components/sections/CTASection';
 import { Container } from '../components/layout/Container';
 import { Card } from '../components/ui/Card';
@@ -13,13 +14,15 @@ export function HowItWorks() {
     <>
       <Hero
         title={t('how.badge')}
-        subtitle={language === 'kz' ? 'Әрекет принципі және нәтижеге жол' : 'Принцип действия и путь к результату'}
-        description={language === 'kz' ? 'OtekOFF қалай жұмыс істейтінін біліңіз және үйде күтімді бастаңыз' : 'Узнайте, как работает OtekOFF и как начать домашний уход'}
+        subtitle={language === 'kz' ? 'Әрекет принципі және нәтижеге жол' : 'Как работает OTEKOFF и за счёт чего вы видите результат'}
+        description={language === 'kz' ? 'Тері арқылы әсер — бұл дененің ең үлкен шығару мүшесі' : 'Воздействие идёт через кожу — это самый большой выделительный орган тела'}
         showButtons={false}
-        badge={language === 'kz' ? 'Процесс' : 'Процесс'}
+        badge={language === 'kz' ? 'Механизм' : 'Механизм'}
       />
 
       <HowItWorksSection showTitle={false} />
+
+      <SummarySection />
 
       {/* Consultation Section */}
       <section className="py-16 md:py-24">

@@ -13,7 +13,7 @@ const translations: Record<Language, Record<string, string>> = {
     // Navigation
     'nav.home': 'Главная',
     'nav.about': 'О продукте',
-    'nav.how': 'Как это работает',
+    'nav.how': 'Механизм действия',
     'nav.benefits': 'Чем полезно',
     'nav.instruction': 'Инструкция',
     'nav.reviews': 'Отзывы',
@@ -23,9 +23,9 @@ const translations: Record<Language, Record<string, string>> = {
     'nav.contact': 'Контакты',
 
     // Hero
-    'hero.title': 'Домашний уход против отёков',
-    'hero.subtitle': 'Лёгкость тела — уже после первой процедуры',
-    'hero.description': 'Минеральный комплекс для ванны и душа. Помогает справиться с отёчностью, вернуть лёгкость и расслабиться — прямо у вас дома.',
+    'hero.title': 'Отёки, тяжесть, усталость?',
+    'hero.subtitle': 'OtekOFF — домашний уход, который запускает результат',
+    'hero.description': 'Минеральный солевой комплекс для ванны и душа. Убирает застой жидкости, снижает отёчность и возвращает лёгкость тела — уже после первых процедур.',
 
     // Buttons
     'btn.whatsapp': 'Написать в WhatsApp',
@@ -41,15 +41,16 @@ const translations: Record<Language, Record<string, string>> = {
 
     // Benefits
     'benefits.badge': 'Чем полезно',
-    'benefits.title': 'Что вы почувствуете',
-    'benefits.subtitle': 'Что отмечают наши клиенты после процедур',
+    'benefits.title': 'Почему это полезно',
+    'benefits.subtitle': 'Полный список показаний — на основе опыта клиентов и свойств состава',
 
     // Instruction
     'instruction.badge': 'Инструкция',
     'instruction.title': 'Как применять OtekOFF',
-    'instruction.subtitle': 'Два способа использования — выберите подходящий',
+    'instruction.subtitle': 'Три способа использования — выберите подходящий',
     'instruction.bath': 'Ванна',
     'instruction.shower': 'Душ',
+    'instruction.sauna': 'Баня',
 
     // Reviews
     'reviews.badge': 'Отзывы',
@@ -66,9 +67,9 @@ const translations: Record<Language, Record<string, string>> = {
     'pricing.popular': 'Популярный',
 
     // HowItWorks
-    'how.badge': 'Как это работает',
+    'how.badge': 'Механизм действия',
     'how.title': 'Как работает OtekOFF',
-    'how.subtitle': 'Тепло, минеральный состав и поддержка естественных процессов организма',
+    'how.subtitle': '6 этапов воздействия — от сосудов до метаболизма',
 
     // FAQ
     'faq.badge': 'FAQ',
@@ -88,6 +89,24 @@ const translations: Record<Language, Record<string, string>> = {
     'model.title': 'Хотите стать моделью?',
     'model.description': 'Протестируйте продукт и получите подробности в WhatsApp. Количество мест ограничено.',
 
+    // Products
+    'products.badge': 'Фитосистемы',
+    'products.title': 'Функциональные фитосистемы',
+    'products.subtitle': 'Система восстановления организма на 24 часа — 100% натуральный состав',
+
+    // Phyto Intro
+    'phytoIntro.badge': 'Комплексный подход',
+    'phytoIntro.title': 'Хотите наилучший результат?',
+    'phytoIntro.subtitle': 'Соли OtekOFF + фитосистема = воздействие снаружи и изнутри',
+
+    // Phyto Guide
+    'phyto.badge': 'Инструкция по применению',
+    'phyto.title': 'Как заваривать и принимать фитосистемы',
+    'phyto.subtitle': '1 фильтр-пакет = 1 день приёма • Не более 2 пакетиков в день суммарно',
+    'phyto.comboBadge': 'Сочетания',
+    'phyto.comboTitle': 'Оптимальные схемы сочетания',
+    'phyto.comboSubtitle': 'Максимум 2 вида одновременно — утром/днём + вечером',
+
     // Mid CTA
     'midcta.title': 'Есть вопросы по продукту?',
     'midcta.subtitle': 'Бесплатная консультация в WhatsApp — отвечаем в течение 15 минут',
@@ -106,9 +125,9 @@ const translations: Record<Language, Record<string, string>> = {
     'nav.contact': 'Байланыс',
 
     // Hero
-    'hero.title': 'Ісікке қарсы үйде күтім',
-    'hero.subtitle': 'Дене жеңілдігі — алғашқы рәсімнен кейін',
-    'hero.description': 'Ванна мен душқа арналған минералды кешен. Ісікпен күресуге, жеңілдікті қайтаруға және демалуға көмектеседі — үйіңізде.',
+    'hero.title': 'Ісік, ауырлық, шаршау?',
+    'hero.subtitle': 'OtekOFF — нәтижені іске қосатын үйде күтім',
+    'hero.description': 'Ванна мен душқа арналған минералды тұз кешені. Сұйықтық тоқырауын жояды, ісікті азайтады, дене жеңілдігін қайтарады — алғашқы рәсімдерден кейін.',
 
     // Buttons
     'btn.whatsapp': 'WhatsApp-қа жазу',
@@ -124,15 +143,16 @@ const translations: Record<Language, Record<string, string>> = {
 
     // Benefits
     'benefits.badge': 'Неге пайдалы',
-    'benefits.title': 'Не сезінесіз',
-    'benefits.subtitle': 'Рәсімдерден кейін клиенттеріміз байқайтын нәтижелер',
+    'benefits.title': 'Неге пайдалы',
+    'benefits.subtitle': 'Көрсеткіштердің толық тізімі — клиенттер тәжірибесі мен құрам қасиеттері негізінде',
 
     // Instruction
     'instruction.badge': 'Нұсқаулық',
     'instruction.title': 'OtekOFF қалай қолдану',
-    'instruction.subtitle': 'Екі қолдану тәсілі — өзіңізге ыңғайлысын таңдаңыз',
+    'instruction.subtitle': 'Үш қолдану тәсілі — өзіңізге ыңғайлысын таңдаңыз',
     'instruction.bath': 'Ванна',
     'instruction.shower': 'Душ',
+    'instruction.sauna': 'Моншақ',
 
     // Reviews
     'reviews.badge': 'Пікірлер',
@@ -149,9 +169,9 @@ const translations: Record<Language, Record<string, string>> = {
     'pricing.popular': 'Танымал',
 
     // HowItWorks
-    'how.badge': 'Қалай жұмыс істейді',
+    'how.badge': 'Әрекет механизмі',
     'how.title': 'OtekOFF қалай жұмыс істейді',
-    'how.subtitle': 'Жылылық, минералды құрам және ағзаның табиғи процестерін қолдау',
+    'how.subtitle': '6 әсер кезеңі — тамырлардан зат алмасуға дейін',
 
     // FAQ
     'faq.badge': 'FAQ',
@@ -170,6 +190,24 @@ const translations: Record<Language, Record<string, string>> = {
     'model.badge': 'Ерекше ұсыныс',
     'model.title': 'Модель болғыңыз келе ме?',
     'model.description': 'Өнімді сынап көріңіз және WhatsApp-та толық ақпарат алыңыз. Орындар саны шектеулі.',
+
+    // Products
+    'products.badge': 'Фитожүйелер',
+    'products.title': 'Функционалдық фитожүйелер',
+    'products.subtitle': 'Ағзаны 24 сағатта қалпына келтіру жүйесі — 100% табиғи құрам',
+
+    // Phyto Intro
+    'phytoIntro.badge': 'Кешенді тәсіл',
+    'phytoIntro.title': 'Ең жақсы нәтиже алғыңыз келе ме?',
+    'phytoIntro.subtitle': 'OtekOFF тұздары + фитожүйе = сырттан және ішінен әсер',
+
+    // Phyto Guide
+    'phyto.badge': 'Қолдану нұсқаулығы',
+    'phyto.title': 'Фитожүйелерді қалай тұндыру және қабылдау',
+    'phyto.subtitle': '1 сүзгі-пакет = 1 күн қабылдау • Күніне жиынтығында 2 пакеттен аспау керек',
+    'phyto.comboBadge': 'Үйлесімдер',
+    'phyto.comboTitle': 'Үйлестірудің оңтайлы сұлбалары',
+    'phyto.comboSubtitle': 'Бір уақытта максимум 2 түр — таңертең/күндіз + кеш',
 
     // Mid CTA
     'midcta.title': 'Өнім туралы сұрақтарыңыз бар ма?',
